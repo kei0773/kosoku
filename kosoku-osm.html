@@ -98,7 +98,7 @@ body.cinema header,body.cinema .zoom,body.cinema #dock{opacity:0;pointer-events:
 <h3>表示</h3><div class="two"><button id="time">夜にする</button><button id="speed">速さ：ふつう</button><button id="amt">車の量：ふつう</button><button id="local" aria-pressed="false">下道の流れ</button><button id="near" aria-pressed="false">ICの近さ</button><button id="toll" style="grid-column:1/3">共通料金：標準</button><button id="quiet">地図：くっきり</button><button id="gala">開通式：あり</button><button id="fpick" style="grid-column:1/3">標識：標準の文字</button></div><input id="ffile" type="file" hidden>
 <div id="freeonly"><h3>見本</h3><div class="two"><button id="p1">東京〜神戸</button><button id="p2">列島縦断</button><button id="clear" style="grid-column:1/3">まっさらにする</button></div></div>
 <h3>保存</h3><div class="two"><button id="exp">書き出す</button><button id="imp">読み込む</button></div><input id="file" type="file" accept=".json,application/json" hidden>
-<details><summary>計算のしくみ</summary><p>地図はOpenStreetMapのデータです。トンネルになる山地と都市の位置はおおよそで、橋は地図の水面から判定します。JCT、IC、SAは実物に近い大きさで、道幅は見やすいよう太めです。</p><p>車は、時間と料金を比べて高速か下道を選びます。下道は時速36km、時間の価値は1時間3,000円と仮定し、料金は普通車の標準的な料率による目安です。都市高速は時速60kmと遅めですが、出入口が街に近く、JCTも小さくつくれます。料金は1回300〜1,950円です。文字だけの町や空港、観光地には、道路をタップして好きな所にICを置いてください。町には人口に応じた広がりがあり、住む場所ごとに一番近いICを使います。30km以内のICまでは下道で行きます。大都市の中だけの移動も数えます。引いた道は工事中になり、「開通する」を押すと車が走ります。</p><p>交通量は、市や区の人口、空港や観光地の規模、距離からの簡易計算です。橙と赤の区間は渋滞です。車は見えている範囲に集めて走らせ、端末が重いときは自動で減らします。上の「走行中」は全国の推定台数です。経営モードの金額はゲーム用に調整した値で、実際の建設費や収支とは異なります。</p></details></div>
+<details><summary>計算のしくみ</summary><p>地図はOpenStreetMapのデータです。トンネルになる山地と都市の位置はおおよそで、橋は地図の水面から判定します。JCT、IC、SAは実物に近い大きさで、道幅は見やすいよう太めです。</p><p>車は、時間と料金を比べて高速か下道を選びます。下道は時速36km、時間の価値は1時間3,000円と仮定し、料金は普通車の標準的な料率による目安です。都市高速は時速60kmと遅めですが、出入口が街に近く、JCTも小さくつくれます。料金は1回300〜1,950円です。文字だけの町や空港、観光地には、道路をタップして好きな所にICを置いてください。町には人口に応じた広がりがあり、住む場所ごとに一番近いICを使います。30km以内のICまでは下道で行きます。大都市の中だけの移動も数えます。引いた道は工事中になり、「開通する」を押すと車が走ります。</p><p>郊外では車を使う人の割合を高くし、周辺の町村と、長距離のトラックの分も加えています。交通量は、市や区の人口、空港や観光地の規模、距離からの簡易計算です。橙と赤の区間は渋滞です。車は見えている範囲に集めて走らせ、端末が重いときは自動で減らします。上の「走行中」は全国の推定台数です。経営モードの金額はゲーム用に調整した値で、実際の建設費や収支とは異なります。</p></details></div>
 <div id="pen" hidden><button id="pty"></button><button id="plv"></button><button id="pln"></button></div>
 <div id="tip"><span id="tipt"></span><button id="done" hidden>ここで終点</button></div>
 <div class="main"><button id="mView" aria-pressed="true"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 11s3.3-6 9-6 9 6 9 6-3.3 6-9 6-9-6-9-6Z"/><circle cx="11" cy="11" r="2.6"/></svg>眺める</button><button id="mDraw" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m4 18 1-4L15.2 3.8a1.6 1.6 0 0 1 2.3 0l.7.7a1.6 1.6 0 0 1 0 2.3L8 17l-4 1Z"/><path d="m13.2 5.8 3 3"/></svg>引く</button><button id="undo"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 4 3.5 8l4 4"/><path d="M4 8h8.5a5 5 0 0 1 0 10H8"/></svg>戻す</button><button id="mList" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8.5 5.5H19M8.5 11H19M8.5 16.5H19"/><path d="M3.5 5.5h.8M3.5 11h.8M3.5 16.5h.8" stroke-width="2.6"/></svg>路線</button><button id="mMoney" aria-expanded="false" hidden><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 18.5h15M6 15v-4m5 4V7m5 8V3.5"/></svg>経営</button><button id="menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h9m5 0h2M3 16h2m5 0h9"/><circle cx="14.5" cy="6" r="2.3"/><circle cx="7.5" cy="16" r="2.3"/></svg>設定</button></div>
@@ -367,7 +367,7 @@ function dijkstra(src){ // 二分ヒープ
 const CAP=420; // 1単位＝およそ100台/日。4車線で約4.2万台/日
 // 高速か下道か：時間＋料金（時間に換算）で比べる
 const SP=90,LOCAL=36,VOT=3000,ACC=.2; // 高速km/h、下道km/h、円/時、乗り降りの時間
-const DEM=.8,TOLL=[['標準',1],['高め',1.5],['安め',.5],['無料',0]];
+const CARMAX=1.8,VIL=5,FRT=.045,LOCMAX=20,LOCG=.9,DEM=.8,TOLL=[['標準',1],['高め',1.5],['安め',.5],['無料',0]];
 // 1回の走行の集計：h 高速の距離、u 都市高速の距離、hf/uf 料金の倍率をかけた距離、t 時間
 const tally=()=>({len:0,h:0,hf:0,u:0,uf:0,t:0}),tadd=(T,e)=>{T.len+=e.len;T.t+=e.len/(SP*e.v);if(e.u){T.u+=e.len;T.uf+=e.len*e.tf}else{T.h+=e.len;T.hf+=e.len*e.tf}};
 const fareOf=T=>{let y=0;if(T.h){const k=Math.min(T.h,100)+.75*Math.max(0,Math.min(T.h,200)-100)+.7*Math.max(0,T.h-200);y+=Math.round((150+24.6*k)*1.1*T.hf/T.h/50)*50}if(T.u)y+=Math.round(Math.max(300,Math.min(1950,(150+29.52*T.u)*1.1))*T.uf/T.u/10)*10;return y};
@@ -376,8 +376,10 @@ const endT=id=>isU(id)?ACC/4:ACC/2; // 都市高速の出入口は街に近い
 const isle=(x,y)=>{let i=landB.findIndex(({P,b})=>x>=b[0]&&x<=b[2]&&y>=b[1]&&y<=b[3]&&inPoly(P,x,y));if(i<0){let m=1/0;for(const c of C){if(c.is===undefined)continue;const d=Math.hypot(c.x-x,c.y-y);if(d<m){m=d;i=c.is}}}return[1,8,9,12].includes(i)?0:i};
 // 陸の中の地点を先に決め、海上の空港などは近くの地点に合わせる
 C.filter(c=>inAny(landB,c.x,c.y)).forEach(c=>c.is=isle(c.x,c.y));C.filter(c=>c.is===undefined).forEach(c=>c.is=isle(c.x,c.y));
+// 郊外の需要：まわりの人口が少ない所ほど車で移動する人が多い（鉄道が少ない）。名簿にない町や村の分も足す
+C.forEach(c=>{let P=0;const t=trueK(c.y);for(const o of C)if(!o.k){const d=Math.hypot(o.x-c.x,o.y-c.y)*t;if(d<28)P+=o.p*(1-d/56)}c.near=P;c.car=Math.max(1,Math.min(CARMAX,1+(CARMAX-1)*Math.log(500/Math.max(P,1))/Math.log(500/15)));const out=Math.max(0,Math.min(1,Math.log(400/Math.max(P,1))/Math.log(400/40)));c.dp=c.k?c.p*(1+.8*out):c.p+VIL*out});
 // 2地点の基本：直線距離、下道の時間、潜在的な需要
-const base2=(a,b)=>{const air=Math.hypot(a.x-b.x,a.y-b.y)*trueK((a.y+b.y)/2),sea=a.is!==b.is,rd=air*1.3;return{sea,rd,tl:sea?rd/30+2.5:rd/LOCAL,W:1.15*a.p*b.p/Math.pow(air*1.15+30,1.5)*(rd>600?Math.pow(600/rd,.7):1)}};
+const base2=(a,b)=>{const air=Math.hypot(a.x-b.x,a.y-b.y)*trueK((a.y+b.y)/2),sea=a.is!==b.is,rd=air*1.3;return{sea,rd,tl:sea?rd/30+2.5:rd/LOCAL,W:(1.15*a.dp*b.dp*Math.sqrt(a.car*b.car)/Math.pow(air*1.15+30,1.5)+(a.k==='spot'||b.k==='spot'?0:FRT*a.dp*b.dp/Math.pow(air*1.15+80,1.1)))*(rd>600?Math.pow(600/rd,.7):1)}};
 const share=(th,toll,tl)=>1/(1+Math.exp((th+toll/VOT-tl)/(.12+.1*Math.min(tl,th))));
 // 町の広がり：1km²に7,000人として円の半径を決め、その中の19点に人口を分ける（海の上は除く）
 C.forEach(c=>{c.r=c.k?0:Math.sqrt(c.p*.4547);const t=trueK(c.y),P=[[0,0]];if(c.r>1.6){for(let i=0;i<6;i++)P.push([c.r*.46*Math.cos(i*Math.PI/3),c.r*.46*Math.sin(i*Math.PI/3)]);for(let i=0;i<12;i++)P.push([c.r*.85*Math.cos((i+.5)*Math.PI/6),c.r*.85*Math.sin((i+.5)*Math.PI/6)])}
@@ -386,7 +388,10 @@ let flows=[],showLocal=false,showNear=false,acc=[],ZA=[],ZT=[],ZL=[];
 // 地点どうしの潜在需要（一度だけ計算）
 // 後から足した町・空港・観光地は名前だけ。ICは自分で置く（以前の版で道をつないだ所はそのまま使える）
 const FIRST=C.findIndex(c=>c.n==='新宿区'),minor=c=>c.i>=FIRST&&!adj[c.nid];
-const PR=[];for(let i=0;i<C.length;i++)for(let j=i+1;j<C.length;j++){const a=C[i],b=C[j];if(a.k==='air'&&b.k==='air')continue;const q=base2(a,b);if(a.k&&b.k)q.W*=.2;q.W*=DEM;if(q.W>.03)PR.push({i,j,W:q.W,tl:q.tl+Math.min(q.rd*.012,.02*(a.r+b.r)),rd:q.rd,sea:q.sea,s:0})}
+const PR=[];for(let i=0;i<C.length;i++)for(let j=i+1;j<C.length;j++){const a=C[i],b=C[j];if(a.k==='air'&&b.k==='air')continue;const q=base2(a,b);if(a.k&&b.k)q.W*=.2;q.W*=DEM;if(q.W>.004)PR.push({i,j,W:q.W,tl:q.tl+Math.min(q.rd*.012,.02*(a.r+b.r)),rd:q.rd,sea:q.sea,s:0})}
+// 人が出かける回数は、都会でも郊外でもあまり変わらない。まわりに大きな町がない所ほど、近くの町どうしの行き来を増やす
+{const A=C.map(()=>0);for(const p of PR){A[p.i]+=p.W;A[p.j]+=p.W}C.forEach((c,i)=>A[i]/=c.dp||1);const ref=A.filter((_,i)=>!C[i].k).sort((a,b)=>a-b)[Math.floor(C.filter(c=>!c.k).length*.8)]||1;
+ for(const p of PR){const b=Math.min(LOCMAX,Math.pow(Math.max(1,ref/A[p.i])*Math.max(1,ref/A[p.j]),LOCG));p.W*=1+(b-1)*Math.exp(-p.rd/170)}for(let i=PR.length-1;i>=0;i--)if(PR[i].W<=.03){PR[i]=PR[PR.length-1];PR.pop()}}
 const REACH=30; // 最寄りICとして使う範囲（km）
 function assign(){
  routes=[];conn=new Set;edges.forEach(e=>{e.f=0;e.v=e.q});for(const p of PR){p.s=0;p.th=1/0}
