@@ -387,10 +387,11 @@ function build(){
  tollUI();
  for(const k in S.geo)if(!emap[k])delete S.geo[k];
  junctions();assign();
- cars=cars.filter(c=>{c.path=c.path.map(([e,d])=>[emap[e.key],d]);return c.path.every(p=>p[0])});
+ cars=cars.filter(c=>c.path.every(p=>emap[p[0].key]===p[0]));
  $('km').textContent=Math.round(kmN()).toLocaleString();wipBar();$('ct').textContent=[...conn].filter(i=>!C[i].k).length;$('undo').disabled=!undo.length;
  settle();if(soft)saveSoon();else save();
 }
+const tp=(e,d)=>d>0?(e.fw??=[e,1]):(e.bw??=[e,-1]);
 const THRIFT=[.42,.84,.56,.67];
 function dijkstra(src,tw=.62){ // 二分ヒープ
  const d={[src]:0},from={},done=new Set,h=[[0,src]];
@@ -433,26 +434,39 @@ C.forEach(a=>{let q=0;const t=trueK(a.y);for(const b of C)if(!b.k){const d=Math.
 C.forEach(c=>c.g=1);for(const p of PR)p.W0=p.W;let VX=null;
 const VL=[];{const U=6;for(const{P,b}of landB)for(let x=b[0]+U/2;x<b[2];x+=U)for(let y=b[1]+U/2;y<b[3];y+=U){if(!inPoly(P,x,y)||inAny(lakeB,x,y))continue;const t=trueK(y);let d=1/0,o=null,skip=false;for(const c of C){if(c.k)continue;const q=Math.hypot(c.x-x,c.y-y)*t;if(q<Math.max(2,c.r)){skip=true;break}if(c.p>=2&&q<d){d=q;o=c}}if(skip)continue;const la=unproj(x,y)[1],pp=(hill(x,y)?.001:.0095*(.3+Math.exp(-d/18)))*U*U*t*t*(la>41.35?.22:1);VL.push({x,y,p:pp,is:o?o.is:0})}}
 const REACH=30; // 最寄りICとして使う範囲（km）
-let pQ=new Int32Array(65536),pS=new Float64Array(65536),pD=new Float64Array(65536),pI=new Int32Array(65536);const pP=[];
+let pQ=new Int32Array(65536),pS=new Float64Array(65536),pD=new Float64Array(65536),pI=new Int32Array(65536);
 function*assignG(){
  routes=[];conn=new Set;edges.forEach(e=>{e.f=0;e.v=e.q});const pS1=new Float64Array(PR.length),pT1=new Float64Array(PR.length).fill(1/0);let yc=0;ZL=[];ZA=[];ZT=[];yield;
  // 乗り降りできる所：道が通る都市など と、自分で置いたIC
- acc=[...C.filter(c=>live(c.nid)),...Object.keys(S.ic).filter(live).map(k=>({nid:k,n:S.ic[k].name,x:pos(k).x,y:pos(k).y,is:isle(pos(k).x,pos(k).y)}))];const N=acc.length;
+ acc=[...C.filter(c=>live(c.nid)),...Object.keys(S.ic).filter(live).map(k=>({nid:k,n:S.ic[k].name,x:pos(k).x,y:pos(k).y,is:isle(pos(k).x,pos(k).y)}))];const N=acc.length,R0=new Int32Array(N);
  // 町の中の点ごとに最寄りの乗り口を選ぶ。1つの町が複数のICを分け合う
- for(let i=0;i<C.length;i++){if(!(i%40))yield;const z=C[i],t=trueK(z.y),M=new Map,R0=acc.map((o,q)=>[q,o.is===z.is?Math.hypot(o.x-z.x,o.y-z.y)*t:1/0]).filter(o=>o[1]<REACH+z.r);for(const p of z.pts){let m=REACH,k=-1;for(const[q]of R0){const d=Math.hypot(acc[q].x-p[0],acc[q].y-p[1])*t;if(d<m){m=d;k=q}}p[2]=k<0?-1:m*1.3/z.v;if(k<0)continue;const w=M.get(k)||{k,n:0,t:0};w.n++;w.t+=p[2];M.set(k,w)}
+ for(let i=0;i<C.length;i++){if(!(i%40))yield;const z=C[i],t=trueK(z.y),M=new Map;let r0=0;for(let q=0;q<N;q++){const o=acc[q];if(o.is===z.is&&Math.hypot(o.x-z.x,o.y-z.y)*t<REACH+z.r)R0[r0++]=q}for(const p of z.pts){let m=REACH,k=-1;for(let x=0;x<r0;x++){const q=R0[x],d=Math.hypot(acc[q].x-p[0],acc[q].y-p[1])*t;if(d<m){m=d;k=q}}p[2]=k<0?-1:m*1.3/z.v;if(k<0)continue;const w=M.get(k)||{k,n:0,t:0};w.n++;w.t+=p[2];M.set(k,w)}
   const L=[...M.values()].map(w=>({k:w.k,s:w.n/z.pts.length,t:w.t/w.n})).sort((a,b)=>b.s-a.s);ZL[i]=L;ZA[i]=L.length?L[0].k:-1;ZT[i]=L.length?L[0].t:0}yield;
  // 集落の人は20km以内で一番近い乗り口へ。mb：その乗り口を使う全員、vb：うち集落の人、vt：平均の所要時間
  const mb=new Float32Array(N),vb=new Float32Array(N),vt=new Float32Array(N);C.forEach((c,i)=>{for(const q of ZL[i])mb[q.k]+=c.dp*c.g*q.s});const BX=new Map;acc.forEach((o,q)=>{const c=Math.floor(o.x/26);for(let i=c-1;i<=c+1;i++)(BX.get(i)||BX.set(i,[]).get(i)).push(q)});for(const v of VX||VL){if(!(++yc%1500))yield;let m=20,k=-1;const near=BX.get(Math.floor(v.x/26));if(!near)continue;const t=v.tk??=trueK(v.y);for(const q of near){const o=acc[q],dx=Math.abs(o.x-v.x);if(dx>26||o.is!==v.is)continue;const d=Math.hypot(dx,o.y-v.y)*t;if(d<m){m=d;k=q}}if(k>=0){vb[k]+=v.p;vt[k]+=v.p*m*1.3/LOCAL}}
  const VP=[];for(let a=0;a<N;a++){acc[a].vil=vb[a];if(vb[a])vt[a]/=vb[a]}for(let a=0;a<N;a++){if(!(a%12))yield;for(let b=a+1;b<N;b++){const A=acc[a],B1=acc[b],air=Math.hypot(A.x-B1.x,A.y-B1.y)*trueK((A.y+B1.y)/2),rd=air*1.3,sea=A.is!==B1.is,ma=vb[a]*(mb[b]+vb[b])+mb[a]*vb[b],W2=DEM*ma*(1.15/Math.pow(air*1.15+30,1.5)+FRT/Math.pow(air*1.15+80,1.1))*(1.4+4*Math.exp(-rd/90));if(W2>.01)VP.push([a*N+b,W2,sea?rd/30+2.5:rd/LOCAL,(vb[a]>0?vt[a]:0)*.6+(vb[b]>0?vt[b]:0)*.6+.08])}}
- let pn=0;for(let pi=0;pi<PR.length;pi++){if(!(pi%6000))yield;const p=PR[pi],A=ZL[p.i],B=ZL[p.j];if(!A.length||!B.length)continue;const one=p.W<.25;for(const u of A){for(const v of B){if(u.k!==v.k){if(pn>=pQ.length){const g2=a=>{const b=new a.constructor(a.length*2);b.set(a);return b};pQ=g2(pQ);pS=g2(pS);pD=g2(pD);pI=g2(pI)}pQ[pn]=u.k<v.k?u.k*N+v.k:v.k*N+u.k;pS[pn]=one?1:u.s*v.s;pD[pn]=u.t+v.t;pP[pn]=p;pI[pn++]=pi}if(one)break}if(one)break}}pP.length=pn;
- for(let it=0;it<4;it++){const T=new Float32Array(N*N).fill(-1),F=new Float32Array(N*N),Y=new Float32Array(N*N),H=new Float64Array(N*N),FR=[];
-  for(let a=0;a<N;a++){yield;const{d,from}=dijkstra(acc[a].nid,THRIFT[it]);for(let b=a+1;b<N;b++){const k=acc[b].nid;if(d[k]===undefined)continue;for(const o of[acc[a],acc[b]])if(o.i!==undefined)conn.add(o.i);
-   const W1=tally();let u=k;while(u!==acc[a].nid){const[p,e]=from[u];tadd(W1,e);u=p}const q=a*N+b,len=W1.len;T[q]=W1.t+endT(acc[a].nid)+endT(k);Y[q]=fareOf(W1);H[q]=len;FR[a]=from}}
-  for(let c=0;c<pn;c++){if(!(c%6000))yield;const q=pQ[c],tq=T[q];if(tq<0)continue;const p=pP[c],th=tq+pD[c],sh=pS[c]*share(th,Y[q],p.tl)/4;const pi=pI[c];pS1[pi]+=sh;if(it===3&&th<pT1[pi])pT1[pi]=th;F[q]+=p.W*sh}
+ let pn=0;for(let pi=0;pi<PR.length;pi++){if(!(pi%6000))yield;const p=PR[pi],A=ZL[p.i],B=ZL[p.j];if(!A.length||!B.length)continue;const one=p.W<.25;for(const u of A){for(const v of B){if(u.k!==v.k){if(pn>=pQ.length){const g2=a=>{const b=new a.constructor(a.length*2);b.set(a);return b};pQ=g2(pQ);pS=g2(pS);pD=g2(pD);pI=g2(pI)}pQ[pn]=u.k<v.k?u.k*N+v.k:v.k*N+u.k;pS[pn]=one?1:u.s*v.s;pD[pn]=u.t+v.t;pI[pn++]=pi}if(one)break}if(one)break}}
+ // 道路網を番号に置きかえて、使い捨てのデータを作らずに最短経路を探す
+ const ix=new Map,ids=Object.keys(adj);ids.forEach((k,i)=>ix.set(k,i));const M=ids.length,E=edges.filter(e=>!e.wip),K=E.length,en=new Map;E.forEach((e,i)=>en.set(e,i));
+ const EA=Int32Array.from(E,e=>ix.get(e.a)),EB=Int32Array.from(E,e=>ix.get(e.b)),EC=new Float64Array(K),ET=new Float64Array(K),st=new Int32Array(M+1),to=[],by=[];
+ for(let i=0;i<M;i++){st[i]=to.length;for(const[w,e]of adj[ids[i]])if(!e.wip){to.push(ix.get(w));by.push(en.get(e))}}st[M]=to.length;
+ const src=Int32Array.from(acc,o=>ix.get(o.nid)),end=Float64Array.from(acc,o=>endT(o.nid)),D=new Float64Array(M),dn=new Uint8Array(M),PV=new Int32Array(N*M),hT=new Float64Array(to.length+M+2),hU=new Int32Array(to.length+M+2),buf=new Int32Array(M+1),W1=tally(),LR=new Int32Array(N*N).fill(-1);
+ const T=new Float32Array(N*N),F=new Float32Array(N*N),Y=new Float32Array(N*N),H=new Float64Array(N*N);
+ const search=a=>{const o=a*M;D.fill(1/0);dn.fill(0);PV.fill(-1,o,o+M);let h=1;hT[0]=0;hU[0]=src[a];D[src[a]]=0;
+  while(h){const t=hT[0],u=hU[0];h--;if(h){hT[0]=hT[h];hU[0]=hU[h];let i=0;for(;;){let k=2*i+1;if(k>=h)break;if(k+1<h&&hT[k+1]<hT[k])k++;if(hT[k]>=hT[i])break;const x=hT[k],y=hU[k];hT[k]=hT[i];hU[k]=hU[i];hT[i]=x;hU[i]=y;i=k}}
+   if(dn[u])continue;dn[u]=1;for(let q=st[u];q<st[u+1];q++){const w=to[q],n=t+EC[by[q]];if(!(D[w]<=n)){D[w]=n;PV[o+w]=by[q];let i=h++;hT[i]=n;hU[i]=w;while(i){const p=i-1>>1;if(hT[p]<=hT[i])break;const x=hT[p],y=hU[p];hT[p]=hT[i];hU[p]=hU[i];hT[i]=x;hU[i]=y;i=p}}}}};
+ for(let it=0;it<4;it++){T.fill(-1);F.fill(0);Y.fill(0);for(let i=0;i<K;i++){const e=E[i];EC[i]=e.len*(1/e.v+THRIFT[it]*e.tf);ET[i]=e.len/(SP*e.v)}
+  for(let a=0;a<N;a++){yield;search(a);const o=a*M,s0=src[a];for(let b=a+1;b<N;b++){let u=src[b];if(D[u]===1/0)continue;if(acc[a].i!==undefined)conn.add(acc[a].i);if(acc[b].i!==undefined)conn.add(acc[b].i);
+   W1.len=W1.h=W1.hf=W1.u=W1.uf=W1.t=0;while(u!==s0){const k=PV[o+u],e=E[k],l=e.len;W1.len+=l;W1.t+=ET[k];if(e.ty!=='b'){if(e.ty==='u'){W1.u+=l;W1.uf+=l*e.tf}else{W1.h+=l;W1.hf+=l*e.tf}}u=EA[k]===u?EB[k]:EA[k]}
+   const q=a*N+b;T[q]=W1.t+end[a]+end[b];Y[q]=fareOf(W1);H[q]=W1.len}}
+  for(let c=0;c<pn;c++){if(!(c%6000))yield;const q=pQ[c],tq=T[q];if(tq<0)continue;const p=PR[pI[c]],th=tq+pD[c],sh=pS[c]*share(th,Y[q],p.tl)/4;const pi=pI[c];pS1[pi]+=sh;if(it===3&&th<pT1[pi])pT1[pi]=th;F[q]+=p.W*sh}
   for(const[q,w,tl,ac]of VP)if(T[q]>=0)F[q]+=w*share(T[q]+ac,Y[q],tl)/4;
   // 同じ町の中の移動（都市高速のおもな使われ方）
   for(let i=0;i<C.length;i++){const A=ZL[i];if(A.length<2||!C[i].in)continue;for(let x=0;x<A.length;x++)for(let y=x+1;y<A.length;y++){const u=A[x],v=A[y],q=u.k<v.k?u.k*N+v.k:v.k*N+u.k;if(T[q]<0)continue;const d=Math.hypot(acc[u.k].x-acc[v.k].x,acc[u.k].y-acc[v.k].y)*trueK(C[i].y);F[q]+=C[i].in*C[i].g*C[i].g*2*u.s*v.s*share(T[q]+(u.t+v.t)*.7,Y[q],d*1.35/20+.08)/4}}
-  yield;for(let q=0;q<F.length;q++)if(F[q]>.002){if(!(++yc%500))yield;const len=H[q],a0=Math.floor(q/N),s0=acc[a0].nid,from=FR[a0],path=[];let u=acc[q%N].nid;while(u!==s0){const[p,e]=from[u];path.push([e,e.a===p?1:-1]);u=p}path.reverse();routes.push({a:acc[Math.floor(q/N)],b:acc[q%N],path,len,w:F[q],toll:Y[q]});for(const[e]of path)e.f+=F[q]}
+  // 前の回と同じ経路なら、台数だけ足す
+  yield;for(let q=0;q<F.length;q++)if(F[q]>.002){if(!(++yc%500))yield;const a=Math.floor(q/N),b=q%N,o=a*M,s0=src[a],w=F[q];let u=src[b],n=0;while(u!==s0){const k=PV[o+u],f=EA[k]!==u;buf[n++]=f?k:~k;E[k].f+=w;u=f?EA[k]:EB[k]}
+   let r=LR[q];for(;r>=0;r=routes[r].pv){const P=routes[r].path;if(P.length!==n)continue;let i=0;while(i<n){const k=buf[n-1-i],e=k<0?E[~k]:E[k];if(P[i][0]!==e||P[i][1]!==(k<0?-1:1))break;i++}if(i===n)break}
+   if(r>=0){routes[r].w+=w;continue}const path=new Array(n);for(let i=0;i<n;i++){const k=buf[n-1-i];path[i]=k<0?tp(E[~k],-1):tp(E[k],1)}routes.push({a:acc[a],b:acc[b],path,len:H[q],w,toll:Y[q],pv:LR[q]});LR[q]=routes.length-1}
   edges.forEach(e=>e.v=e.q/(1+.6*Math.pow(e.f*(4/(it+1))/e.cap,3)))}
  yield;edges.forEach(e=>e.v=Math.max(.13,e.q/(1+.6*Math.pow(e.f/e.cap,3))));
  let s=0,all=0;cum=routes.map(r=>{all+=r.w*r.len;return s+=r.w});yield;
@@ -475,7 +489,7 @@ function assign(){const sig=netSig(),fill=sim&&sim.fill;if(soft&&sig===simSig)re
 function simDone(q){$('ct').textContent=[...conn].filter(i=>!C[i].k).length;if(q.fill)prefill();if(biz)hud();if(grow)hudG();const a=document.activeElement;if(ptr.size||cer||a&&a.tagName==='INPUT')return;
  if(sel&&!sel.edit&&!sel.merge)card();if(!$('rlist').hidden)listPanel();if(!$('bizp').hidden)bizPanel();if(!$('growp').hidden)growPanel()}
 function spawn(mid){const r=Math.random()*cum[cum.length-1];let lo=0,hi=cum.length-1;while(lo<hi){const m=lo+hi>>1;cum[m]<r?lo=m+1:hi=m}
- const R=routes[lo],rev=Math.random()<.5,path=rev?R.path.map(([e,d])=>[e,-d]).reverse():R.path.slice();
+ const R=routes[lo],rev=Math.random()<.5,path=rev?R.path.map(([e,d])=>tp(e,-d)).reverse():R.path.slice();
  const c={path,i:0,s:0,from:rev?R.b:R.a,to:rev?R.a:R.b,lane:Math.pow(Math.random(),.7),sp:.85+Math.random()*.35,truck:Math.random()<.2,col:['#fff','#fff','#d8dde0','#22282c','#e5371f','#1f6fd6','#ffc21f'][Math.random()*7|0]};
  const stops=[];for(let i=1;i<path.length;i++){const[e,d]=path[i],k=d>0?e.a:e.b;if(sas[k])stops.push(k)}if(stops.length&&!c.truck&&Math.random()<Math.min(.6,.1+R.len/500))c.rest=stops[Math.random()*stops.length|0];
  if(mid){let t=Math.random()*R.len;while(c.i<path.length-1&&t>path[c.i][0].len){t-=path[c.i][0].len;c.i++}c.s=Math.min(t,path[c.i][0].len)}
@@ -504,7 +518,7 @@ const small=()=>z<3.1,realD=e=>e.f*100/24/(SP*e.v); // 1kmあたりの実際の�
 const dens=e=>{const x=Math.min(1,e.f/e.cap/1.3),l=carL(),vis=small()?z*2/(l*(z<1.5?.5:.72))*Math.min(1,Math.pow(x,.62)*1.1):z*e.ln/(l*(1.9+4*(1-x)));return Math.min(realD(e)*1.6,vis)*amount};
 function carOn(e,s,old){if(rtFor!==routes){rtFor=routes;for(const q of edges)q.rt=q.rc=null;routes.forEach((r,i)=>{for(const[q]of r.path)(q.rt??=[]).push(i)})}if(!e.rt)return null;if(!e.rc){let t=0;e.rc=e.rt.map(i=>t+=routes[i].w)}
  const r=Math.random()*e.rc[e.rc.length-1];let lo=0,hi=e.rc.length-1;while(lo<hi){const m=lo+hi>>1;e.rc[m]<r?lo=m+1:hi=m}
- const Q=routes[e.rt[lo]],rev=Math.random()<.5,path=rev?Q.path.map(([q,d])=>[q,-d]).reverse():Q.path.slice(),i=path.findIndex(p=>p[0]===e);
+ const Q=routes[e.rt[lo]],rev=Math.random()<.5,path=rev?Q.path.map(([q,d])=>tp(q,-d)).reverse():Q.path.slice(),i=path.findIndex(p=>p[0]===e);
  const c={path,i,s:path[i][1]>0?s:e.len-s,from:rev?Q.b:Q.a,to:rev?Q.a:Q.b,lane:Math.pow(Math.random(),.7),sp:.85+Math.random()*.35,truck:Math.random()<.2,col:['#fff','#fff','#d8dde0','#22282c','#e5371f','#1f6fd6','#ffc21f'][Math.random()*7|0],age:old?1:0,fac:1};
  if(!c.truck&&Math.random()<.35)for(let k=i+1;k<path.length;k++){const[q,d]=path[k],n=d>0?q.a:q.b;if(sas[n]){c.rest=n;break}}
  cars.push(c);return c}
@@ -879,7 +893,7 @@ const quietUI=()=>{$('quiet').textContent='地図：'+(quiet?'静か':'くっき
 $('quiet').onclick=()=>{quiet=!quiet;try{localStorage.setItem('kosoku-quiet',quiet?'1':'0')}catch{}quietUI();if(map){styleNow='';mapStyle()}};quietUI();
 function startMap(){
  if(!window.maplibregl){notice('地図の部品を読み込めませんでした。通信を確認して再読み込みしてください。今は簡易地図です');return}
- try{map=new maplibregl.Map({container:'base',style:styleNow=night?STYLE.night:STYLE.day,...camera(),pixelRatio:mapR(),interactive:false,attributionControl:false,localIdeographFontFamily:PLACE,fadeDuration:0,renderWorldCopies:false})}
+ try{map=new maplibregl.Map({container:'base',style:styleNow=night?STYLE.night:STYLE.day,...camera(),pixelRatio:mapR(),interactive:false,attributionControl:false,localIdeographFontFamily:PLACE,fadeDuration:0,renderWorldCopies:false,maxTileCacheZoomLevels:2});map.on('webglcontextlost',()=>{mapOK=false});map.on('webglcontextrestored',()=>{mapOK=true;cam=''})}
  catch(e){notice('このブラウザでは詳しい地図を表示できません（WebGLが必要です）。今は簡易地図です');return}
  map.on('style.load',()=>{const L=map.getStyle().layers||[];water=L.filter(l=>l['source-layer']==='water'&&l.type==='fill').map(l=>l.id);places=L.filter(l=>l['source-layer']==='place'&&l.type==='symbol').map(l=>l.id);
   for(const l of L){const t=l.layout&&l.layout['text-field'];if(t&&JSON.stringify(t).includes('name'))try{map.setLayoutProperty(l.id,'text-field',['coalesce',['get','name:ja'],['get','name']])}catch{}}
@@ -1015,7 +1029,7 @@ let slow=0;
 const loop=t=>{if(light&&last&&t-last<27){requestAnimationFrame(loop);return}
  if(last&&t-last<200&&!sim){ema+=(t-last-ema)*.05;const lim=light?42:25;if(++fr%60===0){qual=ema>lim?Math.max(.25,qual*.82):ema<lim-6?Math.min(1,qual*1.06):qual;
   // 車を減らしても追いつかないときは、背景の地図の細かさを一段ずつ下げる
-  slow=ema>lim?slow+1:0;if(slow>=4&&!light&&map&&mapQ>1&&!cer&&!ptr.size){slow=0;mapQ-=.5;try{map.setPixelRatio(mapR())}catch{}cam=''}}}const dt=Math.min(.05,(t-last)/1000||0);last=t;if(W){step(dt);draw();bitsDraw(dt)}requestAnimationFrame(loop)};
+  slow=ema>lim?slow+1:0;if(slow>=4&&!light&&map&&mapQ>1&&!cer&&!ptr.size){slow=0;mapQ-=.5;try{map.setPixelRatio(mapR())}catch{}cam=''}}}const dt=Math.min(.05,(t-last)/1000||0);last=t;requestAnimationFrame(loop);if(W){step(dt);draw();bitsDraw(dt)}};
 
 // ---- 練習：1本引いて開通させ、JCTをつくるまで ----
 const seen=()=>{try{localStorage.setItem('kosoku-tut','1')}catch{}},cxy=n=>{const p=pos(cid(n));return[p.x,p.y]};
@@ -1054,6 +1068,9 @@ function tutDraw(){const G=tut.g;if(!G||stroke||cer||!(tut.s===2||tut.s===5||tut
 let tutRe=true;
 $('hgo').onclick=()=>{tutRe=false;tutStart()};$('hskip').onclick=()=>{seen();$('hello').hidden=true;toast('いつでも「設定」から練習できます')};$('again').onclick=tutStart;
 const ok=q=>q&&q.nodes&&Array.isArray(q.roads)&&q.roads.every(r=>Array.isArray(r.n)&&r.n.every(id=>/^c\d+$/.test(id)?C[+id.slice(1)]:q.nodes[id]));
+let hurt=false;const alive=v=>{try{v?localStorage.setItem('kosoku-alive','1'):localStorage.removeItem('kosoku-alive')}catch{}};
+try{hurt=localStorage.getItem('kosoku-alive')==='1'}catch{}if(hurt)mapQ=1.5;alive(!document.hidden);
+addEventListener('pagehide',()=>alive(false));addEventListener('pageshow',()=>alive(true));document.addEventListener('visibilitychange',()=>alive(!document.hidden));
 const boot=()=>{let m='free',q=null,first=false;try{m=localStorage.getItem('kosoku-mode')||'free';q=JSON.parse(localStorage.getItem('kosoku-osm-v1'))}catch{}
  if(m==='biz'||m==='grow')enter(m);else{if(ok(q))S=q;else{presets.p1();try{first=!localStorage.getItem('kosoku-tut')}catch{}}build();prefill();modeUI()}setNight(night);setMode('view');loadSign();startMap();requestAnimationFrame(loop);if(first){$('hello').hidden=false;$('hgo').focus({preventScroll:true})}};
 boot();
