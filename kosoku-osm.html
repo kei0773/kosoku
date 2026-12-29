@@ -51,14 +51,20 @@ h1 svg{flex:none}h1>*{white-space:nowrap}h1 small{margin-left:auto;font-size:12p
 .main button[aria-pressed=true],.main button[aria-expanded=true]{background:var(--soft);color:var(--g);font-weight:600}:root.night .main button[aria-pressed=true],:root.night .main button[aria-expanded=true]{color:#7fd6cf}
 #wip{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;line-height:1.45}#wip button{background:#d96f0e;color:#fff;font-weight:600;padding:0 20px;flex:none}
 #cine{position:fixed;inset:0;z-index:5;display:grid;justify-items:center;align-content:start;padding-top:34px;gap:10px;background:linear-gradient(#0d262866,#0d262800 34%)}#cine[hidden]{display:none}
-#csign{background:#007a64;color:#fff;border-radius:12px;box-shadow:inset 0 0 0 2px #007a64,inset 0 0 0 4px #fff,0 8px 26px #0d262855;padding:13px 24px;display:flex;align-items:center;gap:13px;max-width:calc(100% - 32px);font-size:23px;font-weight:600;line-height:1.3;font-family:KoudanSign,GD-HighwayGothicJA-OTF,"Hiragino Sans","Noto Sans JP",sans-serif}#csign b{border:2px solid #fff;border-radius:7px;padding:0 9px;font-size:19px}
+#csign{background:var(--sg,#007a64);color:#fff;border-radius:12px;box-shadow:inset 0 0 0 2px var(--sg,#007a64),inset 0 0 0 4px #fff,0 8px 26px #0d262855;padding:13px 24px;display:flex;align-items:center;gap:13px;max-width:calc(100% - 32px);font-size:23px;font-weight:600;line-height:1.3;font-family:KoudanSign,GD-HighwayGothicJA-OTF,"Hiragino Sans","Noto Sans JP",sans-serif}#csign b{border:2px solid #fff;border-radius:7px;padding:0 9px;font-size:19px}
 #cnext{background:#0d2628e0;color:#fff;border-radius:16px;padding:5px 16px;font-size:15px}#cnext:empty{display:none}#skip{position:fixed;right:16px;bottom:44px;background:#0d2628d9;color:#fff;padding:0 20px}
 body.cinema header,body.cinema .zoom,body.cinema #dock{opacity:0;pointer-events:none}header,.zoom,#dock{transition:opacity .35s}
-#openc h2{margin:0;font-size:20px;font-weight:600;display:flex;align-items:center;gap:10px;line-height:1.3}#openc h2 b{background:#007a64;color:#fff;border-radius:7px;padding:2px 9px;font-size:16px;flex:none}
+#openc h2{margin:0;font-size:20px;font-weight:600;display:flex;align-items:center;gap:10px;line-height:1.3}#openc h2 b{background:var(--sg,#007a64);color:#fff;border-radius:7px;padding:2px 9px;font-size:16px;flex:none}
 #openc input{width:100%;height:44px;border:1.5px solid var(--soft);border-radius:11px;background:none;padding:0 12px;font-size:16px;margin-top:10px}
 #openc .big{display:grid;grid-template-columns:1fr auto;gap:0 12px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--soft)}#openc .big b{font-size:16px;font-weight:600}#openc .big strong{font-size:19px;font-weight:600;color:var(--g);font-variant-numeric:tabular-nums}:root.night #openc .big strong{color:#7fd6cf}#openc .big span{grid-column:1/3;font-size:13px;opacity:.78}
 #openc ul{margin:10px 0 12px;padding:0;list-style:none;font-size:14px}#openc li{display:flex;justify-content:space-between;gap:12px;padding:3px 0}#openc li b{font-weight:600;font-variant-numeric:tabular-nums;text-align:right}#openc>button{width:100%;background:var(--g);color:#fff;font-weight:600}
-#card,#more,#bizp,#openc{max-height:calc(100vh - 260px);max-height:calc(100dvh - 260px);overflow-y:auto;overscroll-behavior:contain}
+#rlist h2{margin:0 0 6px;font-size:17px;font-weight:600;display:flex;justify-content:space-between;align-items:baseline}#rlist h2 small{font-size:13px;font-weight:500;opacity:.75}
+#rlist .rt{border-top:1px solid var(--soft)}#rlist .rh{width:100%;min-height:58px;background:none;border-radius:0;padding:7px 0;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:11px;align-items:center;text-align:left}
+#rlist .no{justify-self:center;min-width:38px;text-align:center;background:var(--sg);color:#fff;border-radius:7px;box-shadow:inset 0 0 0 1.5px var(--sg),inset 0 0 0 3px #fff;padding:5px 8px;font-size:14px;font-weight:600;line-height:1.2}
+#rlist .nm{font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.35}#rlist .sb{display:block;font-size:12.5px;font-weight:500;opacity:.76;white-space:normal;line-height:1.4}#rlist .rv{text-align:right;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.35}
+#rlist .bd{padding:2px 0 14px;display:grid;gap:9px}#rlist .in{display:grid;grid-template-columns:74px minmax(0,1fr);gap:8px}#rlist input{height:44px;border:1.5px solid var(--soft);border-radius:11px;background:none;padding:0 11px;font-size:16px;width:100%}#rlist input:first-child{text-align:center;font-weight:600}
+#rlist .seg button{padding:0 2px;font-size:13.5px}#rlist .lb{font-size:13px;opacity:.78;margin-bottom:-5px}#rlist .warn{background:var(--hot);color:#fff}#rlist .em{font-size:14px;margin:4px 0}
+#card,#more,#bizp,#openc,#rlist{max-height:calc(100vh - 260px);max-height:calc(100dvh - 260px);overflow-y:auto;overscroll-behavior:contain}
 #more h3,#bizp h3{margin:14px 0 6px;font-size:13px;font-weight:600;opacity:.75}#more>h3:first-child{margin-top:0}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.two button{padding:0 8px;font-size:14px}.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--soft);border-radius:12px;padding:3px}.seg button{min-height:42px;border-radius:9px}
 #goto{width:100%;height:44px;border:1.5px solid var(--soft);border-radius:11px;background:none;padding:0 12px;font-size:16px;margin-bottom:8px}
@@ -74,8 +80,8 @@ body.cinema header,body.cinema .zoom,body.cinema #dock{opacity:0;pointer-events:
 #card li.od{display:block;padding:5px 0;border-top:1px solid var(--soft)}#card .od div{display:flex;justify-content:space-between;gap:8px;font-size:14px}#card .od b{font-weight:600;font-size:14px}#card .od i{display:block;height:6px;border-radius:3px;background:#a78bcb;margin-top:4px;overflow:hidden}#card .od i span{display:block;height:100%;background:var(--g)}
 #card li{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
 #card li span:last-child{font-variant-numeric:tabular-nums}
-#pen{display:grid;grid-template-columns:1fr 1fr;gap:8px}.lab{font-size:14px;margin:8px 0 -4px}.types+.types{margin-top:6px}
-#joinc{width:100%;margin-top:8px}#card #rno{flex:0 0 58px;padding:0;text-align:center;background:#007a64;color:#fff;border-color:#007a64}
+#pen{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#pen button{padding:0 4px;font-size:14px;line-height:1.3}#pty{color:#fff}.lab{font-size:14px;margin:8px 0 -4px}.types+.types{margin-top:6px}
+#joinc{width:100%;margin-top:8px}#card #rno{flex:0 0 58px;padding:0;text-align:center;background:var(--sg,#007a64);color:#fff;border-color:var(--sg,#007a64)}
 #mkj{background:var(--g);color:#fff}.types{display:flex;gap:6px;margin-top:8px}.types button{flex:1;padding:0 4px;font-size:14px}
 #del{color:#fff;background:var(--hot)}
 </style>
@@ -84,17 +90,18 @@ body.cinema header,body.cinema .zoom,body.cinema #dock{opacity:0;pointer-events:
 <div id="card" hidden></div>
 <div id="openc" hidden></div>
 <div id="wip" hidden><span id="wipt"></span><button id="go">開通する</button></div>
+<div id="rlist" hidden></div>
 <div id="bizp" hidden></div>
 <div id="more" hidden>
 <h3>遊び方</h3><div class="seg" role="group" aria-label="遊び方"><button id="mFree">自由に引く</button><button id="mBiz">経営する</button></div>
 <h3>移動</h3><input id="goto" list="cl" placeholder="都市名で移動（例：那覇）" aria-label="都市名で移動"><datalist id="cl"></datalist><div class="two"><button id="follow" aria-pressed="false">車を追う</button><button id="tour">JCTめぐり</button></div>
-<h3>表示</h3><div class="two"><button id="time">夜にする</button><button id="speed">速さ：ふつう</button><button id="local" aria-pressed="false">下道の流れ</button><button id="toll">料金：標準</button><button id="quiet">地図：静か</button><button id="gala">開通式：あり</button><button id="fpick">標識：標準の文字</button></div><input id="ffile" type="file" hidden>
+<h3>表示</h3><div class="two"><button id="time">夜にする</button><button id="speed">速さ：ふつう</button><button id="amt">車の量：ふつう</button><button id="local" aria-pressed="false">下道の流れ</button><button id="near" aria-pressed="false">ICの近さ</button><button id="toll" style="grid-column:1/3">共通料金：標準</button><button id="quiet">地図：くっきり</button><button id="gala">開通式：あり</button><button id="fpick" style="grid-column:1/3">標識：標準の文字</button></div><input id="ffile" type="file" hidden>
 <div id="freeonly"><h3>見本</h3><div class="two"><button id="p1">東京〜神戸</button><button id="p2">列島縦断</button><button id="clear" style="grid-column:1/3">まっさらにする</button></div></div>
 <h3>保存</h3><div class="two"><button id="exp">書き出す</button><button id="imp">読み込む</button></div><input id="file" type="file" accept=".json,application/json" hidden>
-<details><summary>計算のしくみ</summary><p>地図はOpenStreetMapのデータです。トンネルになる山地と都市の位置はおおよそで、橋は地図の水面から判定します。JCT、IC、SAは実物に近い大きさで、道幅は見やすいよう太めです。</p><p>車は、時間と料金を比べて高速か下道を選びます。下道は時速36km、時間の価値は1時間3,000円と仮定し、料金は普通車の標準的な料率による目安です。文字だけの町や空港、観光地には、道路をタップして好きな所にICを置いてください。人は30km以内の最寄りICまで下道で行きます。引いた道は工事中になり、「開通する」を押すと車が走ります。</p><p>交通量は、市や区の人口、空港や観光地の規模、距離からの簡易計算です。橙と赤の区間は渋滞です。経営モードの金額はゲーム用に調整した値で、実際の建設費や収支とは異なります。</p></details></div>
-<div id="pen" hidden><button id="plv"></button><button id="pln"></button></div>
+<details><summary>計算のしくみ</summary><p>地図はOpenStreetMapのデータです。トンネルになる山地と都市の位置はおおよそで、橋は地図の水面から判定します。JCT、IC、SAは実物に近い大きさで、道幅は見やすいよう太めです。</p><p>車は、時間と料金を比べて高速か下道を選びます。下道は時速36km、時間の価値は1時間3,000円と仮定し、料金は普通車の標準的な料率による目安です。都市高速は時速60kmと遅めですが、出入口が街に近く、JCTも小さくつくれます。料金は1回300〜1,950円です。文字だけの町や空港、観光地には、道路をタップして好きな所にICを置いてください。町には人口に応じた広がりがあり、住む場所ごとに一番近いICを使います。30km以内のICまでは下道で行きます。大都市の中だけの移動も数えます。引いた道は工事中になり、「開通する」を押すと車が走ります。</p><p>交通量は、市や区の人口、空港や観光地の規模、距離からの簡易計算です。橙と赤の区間は渋滞です。車は見えている範囲に集めて走らせ、端末が重いときは自動で減らします。上の「走行中」は全国の推定台数です。経営モードの金額はゲーム用に調整した値で、実際の建設費や収支とは異なります。</p></details></div>
+<div id="pen" hidden><button id="pty"></button><button id="plv"></button><button id="pln"></button></div>
 <div id="tip"><span id="tipt"></span><button id="done" hidden>ここで終点</button></div>
-<div class="main"><button id="mView" aria-pressed="true"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 11s3.3-6 9-6 9 6 9 6-3.3 6-9 6-9-6-9-6Z"/><circle cx="11" cy="11" r="2.6"/></svg>眺める</button><button id="mDraw" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m4 18 1-4L15.2 3.8a1.6 1.6 0 0 1 2.3 0l.7.7a1.6 1.6 0 0 1 0 2.3L8 17l-4 1Z"/><path d="m13.2 5.8 3 3"/></svg>引く</button><button id="undo"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 4 3.5 8l4 4"/><path d="M4 8h8.5a5 5 0 0 1 0 10H8"/></svg>戻す</button><button id="mMoney" aria-expanded="false" hidden><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 18.5h15M6 15v-4m5 4V7m5 8V3.5"/></svg>経営</button><button id="menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h9m5 0h2M3 16h2m5 0h9"/><circle cx="14.5" cy="6" r="2.3"/><circle cx="7.5" cy="16" r="2.3"/></svg>設定</button></div>
+<div class="main"><button id="mView" aria-pressed="true"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 11s3.3-6 9-6 9 6 9 6-3.3 6-9 6-9-6-9-6Z"/><circle cx="11" cy="11" r="2.6"/></svg>眺める</button><button id="mDraw" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m4 18 1-4L15.2 3.8a1.6 1.6 0 0 1 2.3 0l.7.7a1.6 1.6 0 0 1 0 2.3L8 17l-4 1Z"/><path d="m13.2 5.8 3 3"/></svg>引く</button><button id="undo"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 4 3.5 8l4 4"/><path d="M4 8h8.5a5 5 0 0 1 0 10H8"/></svg>戻す</button><button id="mList" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8.5 5.5H19M8.5 11H19M8.5 16.5H19"/><path d="M3.5 5.5h.8M3.5 11h.8M3.5 16.5h.8" stroke-width="2.6"/></svg>路線</button><button id="mMoney" aria-expanded="false" hidden><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 18.5h15M6 15v-4m5 4V7m5 8V3.5"/></svg>経営</button><button id="menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h9m5 0h2M3 16h2m5 0h9"/><circle cx="14.5" cy="6" r="2.3"/><circle cx="7.5" cy="16" r="2.3"/></svg>設定</button></div>
 </section>
 <script src="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.js"></script>
 <script>
@@ -202,14 +209,17 @@ const LV={a:'おまかせ','-1':'地下',0:'地上',1:'高架'},LN=[2,4,6],WF={2
 const lvOf=r=>r.lv??'a',lnOf=r=>r.ln??4,eff=(k,v)=>v==='a'?k:v===-1?2:k===1?1:v===1?4:0; // 種類 0:地上 1:橋 2:トンネル 4:高架
 const kk=(a,b)=>a<b?a+'_'+b:b+'_'+a;
 // 路線＝同じ g を持つ区間の集まり。名前は路線で共通、高さと車線は区間ごと
-const newName=()=>{let i=1;while(S.roads.some(r=>r.name==='新しい高速 '+i))i++;return'新しい高速 '+i};
-const groupOf=r=>S.roads.filter(q=>q.g===r.g),autoName=n=>/^新しい高速 \d+$/.test(n);
+const newName=u=>{const t=u==='u'?'新しい都市高速 ':'新しい高速 ';let i=1;while(S.roads.some(r=>r.name===t+i))i++;return t+i};
+// 色：高速道路は緑、都市高速は青
+const COL={h:['#007a64','#2bb39a','#005a4a'],u:['#1d62b3','#5a9df0','#134680']},sgn=u=>COL[u?'u':'h'][0],roadC=e=>COL[e.u?'u':'h'][night?1:0];
+const groupOf=r=>S.roads.filter(q=>q.g===r.g),autoName=n=>/^新しい(都市)?高速 \d+$/.test(n);
 // 引いた道は工事中になり、開通するまで車は走らない
 let gala=true;try{gala=localStorage.getItem('kosoku-gala')!=='0'}catch{}
 const wipOpt=()=>gala?{wip:true}:{};
+const isU=id=>{const L=adj[id];return!!L&&L.length>0&&L.every(([,e])=>e.u)},uNode=id=>S.roads.filter(r=>r.n.includes(id)).every(r=>r.ty==='u');
 const live=id=>!!adj[id]?.some(([,e])=>!e.wip);
-const newNo=()=>{let i=1;while(S.roads.some(r=>r.no==='E'+i))i++;return'E'+i};
-const numbering=()=>{const M=new Map;for(const r of S.roads)if(r.no&&!M.has(r.g))M.set(r.g,r.no);for(const r of S.roads){if(!M.has(r.g))M.set(r.g,newNo());r.no=M.get(r.g)}};
+const newNo=u=>{const t=u==='u'?'':'E';let i=1;while(S.roads.some(r=>r.no===t+i))i++;return t+i};
+const numbering=()=>{const M=new Map,K=new Map;for(const r of S.roads){if(!K.has(r.g))K.set(r.g,r);const q=K.get(r.g);if(q.ty)r.ty=q.ty;else delete r.ty;if(q.tf===undefined)delete r.tf;else r.tf=q.tf}for(const r of S.roads)if(r.no&&!M.has(r.g))M.set(r.g,r.no);for(const r of S.roads){if(!M.has(r.g))M.set(r.g,newNo(r.ty));r.no=M.get(r.g)}};
 const ends=r=>[r.n[0],r.n[r.n.length-1]];
 // 以前の保存データ：同じ名前で端がつながる区間は同じ路線とみなす
 const regroup=()=>{for(const r of S.roads)if(r.g===undefined)r.g=S.roads.find(q=>q!==r&&q.g!==undefined&&q.name===r.name&&ends(q).some(k=>ends(r).includes(k)))?.g??r.id};
@@ -220,7 +230,7 @@ const KM_COST=[30,110,90,0,70],LN_COST={2:.6,4:1,6:1.4},IC_COST=25,JCT_COST=60,S
 let biz=false,B=null,paid=[],noCharge=false;
 const newB=()=>({cash:3000,debt:0,t:0,sp:1,hist:[],done:[],v:0});
 const fmt=n=>(Math.abs(n)<10&&n%1?n.toFixed(1):Math.round(n).toLocaleString('ja-JP')).replace('-','−');
-const edgeCost=e=>{let c=0;e.k0.forEach((k,i)=>c+=KM_COST[eff(k,e.lv)]*(e.pts[i+1][2]-e.pts[i][2]));return c*LN_COST[e.ln]};
+const edgeCost=e=>{let c=0;e.k0.forEach((k,i)=>c+=KM_COST[eff(k,e.lv)]*(e.pts[i+1][2]-e.pts[i][2]));return c*LN_COST[e.ln]*(e.u?1.2:1)};
 const value=()=>edges.reduce((s,e)=>s+edgeCost(e),0)+Object.keys(adj).reduce((s,k)=>s+(adj[k].length>2?JCT_COST:k[0]==='c'||S.ic[k]?IC_COST:0),0)+Object.values(S.sa).reduce((s,q)=>s+SAT[q.t].cost,0);
 // 建設費を払う。足りなければ工事を取り消す
 function settle(){if(!biz||!B||noCharge)return;const v=value(),dv=v-B.v;if(dv>1&&dv>B.cash){const s=undo.pop();paid.length=undo.length;if(s){S=JSON.parse(s);noCharge=true;build();noCharge=false}B.v=value();toast('資金が約'+fmt(Math.ceil(dv-B.cash))+'億円足りません（この工事は約'+fmt(dv)+'億円）');return}
@@ -250,16 +260,16 @@ function bizPanel(){const k=$('bizp'),m=money(),top=k.scrollTop;k.textContent=''
  if(B.hist.length>1){el('h3',k,{textContent:'資金の動き'});const N='http://www.w3.org/2000/svg',v=k.appendChild(document.createElementNS(N,'svg')),hi=Math.max(...B.hist,1),lo=Math.min(...B.hist,0);v.setAttribute('viewBox','0 0 300 64');v.setAttribute('preserveAspectRatio','none');v.setAttribute('role','img');v.setAttribute('aria-label','資金は'+fmt(B.hist[0])+'億円から'+fmt(B.cash)+'億円');const P=B.hist.map((h,i)=>(i/(B.hist.length-1)*300).toFixed(1)+','+(60-(h-lo)/(hi-lo||1)*54).toFixed(1));const a=document.createElementNS(N,'polygon');a.setAttribute('points','0,64 '+P.join(' ')+' 300,64');a.setAttribute('fill','var(--soft)');const l=document.createElementNS(N,'polyline');l.setAttribute('points',P.join(' '));l.setAttribute('fill','none');l.setAttribute('stroke','var(--g)');l.setAttribute('stroke-width','2');l.setAttribute('vector-effect','non-scaling-stroke');v.append(a,l)}
  el('h3',k,{textContent:'借入金 '+fmt(B.debt)+'億円（上限 '+fmt(debtMax())+'億円、年利2%）'});const w=el('div',k,{className:'two'}),b1=el('button',w,{id:'borrow',textContent:'500億円 借りる'}),b2=el('button',w,{id:'repay',textContent:'500億円 返す'});b1.disabled=B.debt+500>debtMax();b2.disabled=!B.debt||B.cash<Math.min(500,B.debt);
  b1.onclick=()=>{B.debt+=500;B.cash+=500;hud();bizPanel();save()};b2.onclick=()=>{const x=Math.min(500,B.debt);B.debt-=x;B.cash-=x;hud();bizPanel();save()};
- el('h3',k,{textContent:'料金'});const ts=el('div',k,{className:'seg'});for(const[t,v]of TOLL){const b=el('button',ts,{textContent:t});b.setAttribute('aria-pressed',(S.toll??1)===v);b.onclick=()=>{S.toll=v;cars=[];build();prefill();bizPanel()}}
+ el('h3',k,{textContent:'共通の料金（路線ごとの設定は「路線」から）'});const ts=el('div',k,{className:'seg'});for(const[t,v]of TOLL){const b=el('button',ts,{textContent:t});b.setAttribute('aria-pressed',(S.toll??1)===v);b.onclick=()=>{S.toll=v;cars=[];build();prefill();bizPanel()}}
  el('h3',k,{textContent:'目標（達成 '+B.done.length+' / '+GOALS.length+'）'});GOALS.map((q,i)=>[q,i]).filter(([,i])=>!B.done.includes(i)).slice(0,3).forEach(([q])=>{const v=Math.max(0,q[2]()),d=el('div',k,{className:'goal'});el('span',d,{textContent:q[0]});el('span',d,{textContent:'補助金 '+fmt(q[3])+'億円'});el('b',el('i',d)).style.width=Math.min(100,v/q[1]*100)+'%'});
  el('h3',k,{textContent:'建設費のめやす（4車線、億円）'});const t2=el('table',k);for(const[a,b]of[['地上 1km',30],['高架 1km',70],['トンネル 1km',90],['橋 1km',110],['IC／JCT',IC_COST+'／'+JCT_COST],['SA／PA',SAT.SA.cost+'／'+SAT.PA.cost]]){const r=el('tr',t2);el('td',r,{textContent:a});el('td',r,{textContent:b})}
  const rs=el('button',k,{id:'reset',textContent:'最初からやり直す'});rs.style.cssText='width:100%;margin-top:14px';rs.onclick=()=>{if(rs.dataset.ok){S={nodes:{},roads:[],seq:1,jct:{}};B=newB();undo=[];paid=[];cars=[];sel=null;build();B.v=value();hud();bizPanel();save();tip()}else{rs.dataset.ok=1;rs.textContent='本当に消してやり直す（もう一度押す）';setTimeout(()=>{if(rs.isConnected){delete rs.dataset.ok;rs.textContent='最初からやり直す'}},4000)}};k.scrollTop=top}
 function setBiz(v,data){if(edges.length||S.roads.length||biz)save();biz=v;undo=[];paid=[];cars=[];sel=null;tapEnd=null;let q=data;if(!q)try{q=JSON.parse(localStorage.getItem(store()))}catch{q=null}
  if(v){B=q&&q.B?{...newB(),...q.B}:newB();S=q&&ok(q.S)?q.S:{nodes:{},roads:[],seq:1,jct:{}}}else{B=null;S=ok(q)?q:{nodes:{},roads:[],seq:1,jct:{}}}
  noCharge=true;build();noCharge=false;if(biz)B.v=value();prefill();try{localStorage.setItem('kosoku-mode',v?'biz':'free')}catch{}modeUI();card();tip()}
-function modeUI(){$('mFree').setAttribute('aria-pressed',!biz);$('mBiz').setAttribute('aria-pressed',biz);$('stF').hidden=biz;$('stB').hidden=!biz;$('mMoney').hidden=!biz;$('freeonly').hidden=biz;$('toll').hidden=biz;if(biz)hud();else{$('bizp').hidden=true;$('sub').innerHTML='走行中 <span id="cars">'+cars.length+'</span>台'}}
+function modeUI(){$('mFree').setAttribute('aria-pressed',!biz);$('mBiz').setAttribute('aria-pressed',biz);$('stF').hidden=biz;$('stB').hidden=!biz;$('mMoney').hidden=!biz;$('freeonly').hidden=biz;$('toll').hidden=biz;if(biz)hud();else{$('bizp').hidden=true;$('sub').innerHTML='走行中 <span id="cars">'+'0</span>台'}}
 let toastT=0;const toast=t=>{const e=$('toast');e.textContent=t;e.classList.remove('off');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.add('off'),4200)};
-const addRoad=(n,name,opt)=>{n=n.filter((a,i)=>a!==n[i-1]);if(n.length<2)return false;const id=S.seq++;S.roads.push({id,n,g:id,name:name||newName(),...opt});return true};
+const addRoad=(n,name,opt)=>{n=n.filter((a,i)=>a!==n[i-1]);if(n.length<2)return false;const id=S.seq++;S.roads.push({id,n,g:id,name:name||newName(opt?.ty),...opt});return true};
 // 大都市は区などに分けたので、中心の人口をその分だけ減らす
 for(const[n,p]of[['東京',120],['横浜',157],['大阪',125],['名古屋',113]])C.find(c=>c.n===n).p=p;
 C.forEach(c=>c.nid='c'+c.i);
@@ -269,15 +279,15 @@ const SAT={SA:{k:1,rate:.16,cost:40},PA:{k:.68,rate:.08,cost:15}},FUJI=proj(138.
 const W0=.06,RAMP=.4,TYPES={loop:['トランペット型','クローバー型'],turbine:['タービン型','タービン型'],direct:['直結型','直結型']};
 const links=()=>{const m={};for(const r of S.roads)for(let i=1;i<r.n.length;i++){(m[r.n[i]]??=new Set).add(r.n[i-1]);(m[r.n[i-1]]??=new Set).add(r.n[i])}return m};
 function tidy(){ // 分岐のそばの細かい節点を間引き、ランプの場所を空ける
- const m=links(),J=Object.keys(m).filter(k=>m[k].size>2).map(pos);if(!J.length)return;
- for(const r of S.roads)r.n=r.n.filter((k,i)=>i===0||i===r.n.length-1||k[0]==='c'||m[k].size>2||S.ic[k]||S.sa[k]||S.geo[kk(k,r.n[i-1])]||S.geo[kk(k,r.n[i+1])]||!J.some(j=>Math.hypot(j.x-S.nodes[k].x,j.y-S.nodes[k].y)<.7)).filter((k,i,a)=>k!==a[i-1]);
+ const m=links(),J=Object.keys(m).filter(k=>m[k].size>2).map(k=>({x:pos(k).x,y:pos(k).y,q:uNode(k)?.42:.7}));if(!J.length)return;
+ for(const r of S.roads)r.n=r.n.filter((k,i)=>i===0||i===r.n.length-1||k[0]==='c'||m[k].size>2||S.ic[k]||S.sa[k]||S.geo[kk(k,r.n[i-1])]||S.geo[kk(k,r.n[i+1])]||!J.some(j=>Math.hypot(j.x-S.nodes[k].x,j.y-S.nodes[k].y)<j.q)).filter((k,i,a)=>k!==a[i-1]);
  S.roads=S.roads.filter(r=>r.n.length>1)}
 const at=(e,s)=>{const P=e.pts;let lo=1,hi=P.length-1;while(lo<hi){const m=lo+hi>>1;P[m][2]<s?lo=m+1:hi=m}const a=P[lo-1],b=P[lo],d=b[2]-a[2]||1,t=Math.max(0,Math.min(1,(s-a[2])/d));return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,(b[0]-a[0])/d,(b[1]-a[1])/d]};
 const left=(x,y)=>[y,-x],wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const cubic=(p,d,q,u,h,h2=h)=>Array.from({length:29},(_,i)=>{const t=i/28,m=1-t,a=m*m*m,b=3*m*m*t,c=3*m*t*t,e=t*t*t;return[0,1].map(k=>a*p[k]+b*(p[k]+d[k]*h)+c*(q[k]-u[k]*h2)+e*q[k])});
 function junctions(){
  jn={};xs=[];edges.forEach(e=>e.t0=e.t1=0);
- for(const id in adj){const L=adj[id];if(L.length<3)continue;const o=pos(id),rad=Math.min(.36,.46*Math.min(...L.map(([,e])=>e.len)));
+ for(const id in adj){const L=adj[id];if(L.length<3)continue;const o=pos(id),rad=Math.min(isU(id)?.21:.36,.46*Math.min(...L.map(([,e])=>e.len)));
   const J=jn[id]={id,x:o.x,y:o.y,R:rad,deg:L.length,mv:{},ramps:[],city:id[0]==='c'},type=J.type=S.jct[id]?.t||(L.length>4?'turbine':'loop');
   if(rad<.09)continue; // 狭すぎるときは単純な分岐のまま
   const arms=L.map(([,e])=>{const f=e.a===id,[x,y,ux,uy]=at(e,f?rad:e.len-rad),u=f?[ux,uy]:[-ux,-uy],n=left(...u),q=W0*WF[e.ln]*.25;return{e,f,u,x,y,out:[x+n[0]*q,y+n[1]*q],in:[x-n[0]*q,y-n[1]*q],an:Math.atan2(y-o.y,x-o.x),r:Math.hypot(x-o.x,y-o.y)}});
@@ -299,7 +309,7 @@ function junctions(){
    const m={pts:P,len,over};J.ramps.push(m);J.mv[a.e.key+'>'+b.e.key]=m}
   if(!J.city)for(const a of arms)if(!a.thru)a.e[a.f?'t0':'t1']=rad*.98}
  // インターチェンジ（ひし形）：都市と、自分で置いたIC
- icn={};for(const id in adj){const L=adj[id];if(L.length>2||!(id[0]==='c'||S.ic[id]))continue;const o=pos(id),rad=Math.min(.3,.46*Math.min(...L.map(([,e])=>e.len)));if(rad<.12)continue;
+ icn={};for(const id in adj){const L=adj[id];if(L.length>2||!(id[0]==='c'||S.ic[id]))continue;const o=pos(id),rad=Math.min(isU(id)?.19:.3,.46*Math.min(...L.map(([,e])=>e.len)));if(rad<.1)continue;
   const I=icn[id]={id,x:o.x,y:o.y,R:rad,off:{},on:{},ramps:[],keys:[]};
   for(const[,e]of L){const f=e.a===id,[x,y,ux,uy]=at(e,f?rad:e.len-rad),l=Math.hypot(ux,uy)||1,u=f?[ux/l,uy/l]:[-ux/l,-uy/l],n=left(...u),q=W0*WF[e.ln]*.25,h=q*2+.07;
    const mk=P=>{let len=0;P=P.map((w,i)=>{if(i)len+=Math.hypot(w[0]-P[i-1][0],w[1]-P[i-1][1]);return[w[0],w[1],len]});const m={pts:P,len};I.ramps.push(m);return m};
@@ -340,7 +350,7 @@ function build(){
   else for(let k=0;k<=n;k++){const t=k/n,t2=t*t,t3=t2*t,h1=2*t3-3*t2+1,h2=t3-2*t2+t,h3=3*t2-2*t3,h4=t3-t2,x=h1*A.x+h2*m1[0]+h3*B.x+h4*m2[0],y=h1*A.y+h2*m1[1]+h3*B.y+h4*m2[1];
    if(k)L+=Math.hypot(x-pts[k-1][0],y-pts[k-1][1])*tk;pts.push([x,y,L])}
   const base=pts.slice(1).map((q,k)=>kind((q[0]+pts[k][0])/2,(q[1]+pts[k][1])/2));
-  const k0=base.slice(),ck=key+'|'+L.toFixed(3),kz=known[ck];if(kz)kz.forEach((v,q)=>{if(v)base[q]=v[1]});const lv=lvOf(r),ln=lnOf(r),e={key,ck,a,b,pts,len:L,base,k0,kinds:base.map(k=>eff(k,lv)),lv,ln,road:r,wip:!!r.wip,geo:!!G,f:0,v:1,cap:CAP*CF[ln]};e.bb=[1/0,1/0,-1/0,-1/0];for(const[x,y]of pts){e.bb[0]=Math.min(e.bb[0],x);e.bb[1]=Math.min(e.bb[1],y);e.bb[2]=Math.max(e.bb[2],x);e.bb[3]=Math.max(e.bb[3],y)}edges.push(e);emap[key]=e;(adj[a]??=[]).push([b,e]);(adj[b]??=[]).push([a,e])}
+  const k0=base.slice(),ck=key+'|'+L.toFixed(3),kz=known[ck];if(kz)kz.forEach((v,q)=>{if(v)base[q]=v[1]});const lv=lvOf(r),ln=lnOf(r),e={key,id:edges.length,ck,a,b,pts,len:L,base,k0,kinds:base.map(k=>eff(k,lv)),lv,ln,road:r,u:r.ty==='u',q:r.ty==='u'?60/90:1,tf:r.tf??S.toll??1,wip:!!r.wip,geo:!!G,f:0,v:1,cap:CAP*CF[ln]};e.bb=[1/0,1/0,-1/0,-1/0];for(const[x,y]of pts){e.bb[0]=Math.min(e.bb[0],x);e.bb[1]=Math.min(e.bb[1],y);e.bb[2]=Math.max(e.bb[2],x);e.bb[3]=Math.max(e.bb[3],y)}edges.push(e);emap[key]=e;(adj[a]??=[]).push([b,e]);(adj[b]??=[]).push([a,e])}
  tollUI();
  for(const k in S.geo)if(!emap[k])delete S.geo[k];
  junctions();assign();
@@ -352,13 +362,16 @@ function dijkstra(src){ // 二分ヒープ
  const d={[src]:0},from={},done=new Set,h=[[0,src]];
  const up=x=>{h.push(x);let i=h.length-1;while(i){const p=i-1>>1;if(h[p][0]<=h[i][0])break;[h[p],h[i]]=[h[i],h[p]];i=p}};
  const pop=()=>{const t=h[0],l=h.pop();if(h.length){h[0]=l;let i=0;for(;;){let k=2*i+1;if(k>=h.length)break;if(k+1<h.length&&h[k+1][0]<h[k][0])k++;if(h[k][0]>=h[i][0])break;[h[k],h[i]]=[h[i],h[k]];i=k}}return t};
- while(h.length){const[t,u]=pop();if(done.has(u))continue;done.add(u);for(const[w,e]of adj[u]||[]){if(e.wip)continue;const n=t+e.len/e.v;if(!(d[w]<=n)){d[w]=n;from[w]=[u,e];up([n,w])}}}
+ while(h.length){const[t,u]=pop();if(done.has(u))continue;done.add(u);for(const[w,e]of adj[u]||[]){if(e.wip)continue;const n=t+e.len*(1/e.v+.7*e.tf);if(!(d[w]<=n)){d[w]=n;from[w]=[u,e];up([n,w])}}}
  return{d,from}}
 const CAP=420; // 1単位＝およそ100台/日。4車線で約4.2万台/日
 // 高速か下道か：時間＋料金（時間に換算）で比べる
 const SP=90,LOCAL=36,VOT=3000,ACC=.2; // 高速km/h、下道km/h、円/時、乗り降りの時間
 const DEM=.8,TOLL=[['標準',1],['高め',1.5],['安め',.5],['無料',0]];
-const fare=L=>{const f=S.toll??1;if(!f)return 0;const k=Math.min(L,100)+.75*Math.max(0,Math.min(L,200)-100)+.7*Math.max(0,L-200);return Math.round((150+24.6*k)*1.1*f/50)*50};
+// 1回の走行の集計：h 高速の距離、u 都市高速の距離、hf/uf 料金の倍率をかけた距離、t 時間
+const tally=()=>({len:0,h:0,hf:0,u:0,uf:0,t:0}),tadd=(T,e)=>{T.len+=e.len;T.t+=e.len/(SP*e.v);if(e.u){T.u+=e.len;T.uf+=e.len*e.tf}else{T.h+=e.len;T.hf+=e.len*e.tf}};
+const fareOf=T=>{let y=0;if(T.h){const k=Math.min(T.h,100)+.75*Math.max(0,Math.min(T.h,200)-100)+.7*Math.max(0,T.h-200);y+=Math.round((150+24.6*k)*1.1*T.hf/T.h/50)*50}if(T.u)y+=Math.round(Math.max(300,Math.min(1950,(150+29.52*T.u)*1.1))*T.uf/T.u/10)*10;return y};
+const endT=id=>isU(id)?ACC/4:ACC/2; // 都市高速の出入口は街に近い
 // 下道でつながる陸のまとまり（本州と九州と橋のかかる島は同じ、四国や北海道は別）
 const isle=(x,y)=>{let i=landB.findIndex(({P,b})=>x>=b[0]&&x<=b[2]&&y>=b[1]&&y<=b[3]&&inPoly(P,x,y));if(i<0){let m=1/0;for(const c of C){if(c.is===undefined)continue;const d=Math.hypot(c.x-x,c.y-y);if(d<m){m=d;i=c.is}}}return[1,8,9,12].includes(i)?0:i};
 // 陸の中の地点を先に決め、海上の空港などは近くの地点に合わせる
@@ -366,24 +379,31 @@ C.filter(c=>inAny(landB,c.x,c.y)).forEach(c=>c.is=isle(c.x,c.y));C.filter(c=>c.i
 // 2地点の基本：直線距離、下道の時間、潜在的な需要
 const base2=(a,b)=>{const air=Math.hypot(a.x-b.x,a.y-b.y)*trueK((a.y+b.y)/2),sea=a.is!==b.is,rd=air*1.3;return{sea,rd,tl:sea?rd/30+2.5:rd/LOCAL,W:1.15*a.p*b.p/Math.pow(air*1.15+30,1.5)*(rd>600?Math.pow(600/rd,.7):1)}};
 const share=(th,toll,tl)=>1/(1+Math.exp((th+toll/VOT-tl)/(.12+.1*Math.min(tl,th))));
-let flows=[],showLocal=false,acc=[],ZA=[],ZT=[];
+// 町の広がり：1km²に7,000人として円の半径を決め、その中の19点に人口を分ける（海の上は除く）
+C.forEach(c=>{c.r=c.k?0:Math.sqrt(c.p*.4547);const t=trueK(c.y),P=[[0,0]];if(c.r>1.6){for(let i=0;i<6;i++)P.push([c.r*.46*Math.cos(i*Math.PI/3),c.r*.46*Math.sin(i*Math.PI/3)]);for(let i=0;i<12;i++)P.push([c.r*.85*Math.cos((i+.5)*Math.PI/6),c.r*.85*Math.sin((i+.5)*Math.PI/6)])}
+ const Q=P.map(([a,b])=>[c.x+a/t,c.y+b/t]).filter((q,i)=>!i||inAny(landB,q[0],q[1]));c.pts=Q.map(q=>[q[0],q[1],-1]);c.v=c.p>=30?25:LOCAL;c.in=c.r>1.6?3*c.p*c.p/Math.pow(c.r*1.5+10,1.5):0});
+let flows=[],showLocal=false,showNear=false,acc=[],ZA=[],ZT=[],ZL=[];
 // 地点どうしの潜在需要（一度だけ計算）
 // 後から足した町・空港・観光地は名前だけ。ICは自分で置く（以前の版で道をつないだ所はそのまま使える）
 const FIRST=C.findIndex(c=>c.n==='新宿区'),minor=c=>c.i>=FIRST&&!adj[c.nid];
-const PR=[];for(let i=0;i<C.length;i++)for(let j=i+1;j<C.length;j++){const a=C[i],b=C[j];if(a.k==='air'&&b.k==='air')continue;const q=base2(a,b);if(a.k&&b.k)q.W*=.2;q.W*=DEM;if(q.W>.03)PR.push({i,j,W:q.W,tl:q.tl,rd:q.rd,sea:q.sea,s:0})}
+const PR=[];for(let i=0;i<C.length;i++)for(let j=i+1;j<C.length;j++){const a=C[i],b=C[j];if(a.k==='air'&&b.k==='air')continue;const q=base2(a,b);if(a.k&&b.k)q.W*=.2;q.W*=DEM;if(q.W>.03)PR.push({i,j,W:q.W,tl:q.tl+Math.min(q.rd*.012,.02*(a.r+b.r)),rd:q.rd,sea:q.sea,s:0})}
 const REACH=30; // 最寄りICとして使う範囲（km）
 function assign(){
- routes=[];conn=new Set;edges.forEach(e=>{e.f=0;e.v=1});for(const p of PR){p.s=0;p.th=1/0}
+ routes=[];conn=new Set;edges.forEach(e=>{e.f=0;e.v=e.q});for(const p of PR){p.s=0;p.th=1/0}
  // 乗り降りできる所：道が通る都市など と、自分で置いたIC
  acc=[...C.filter(c=>live(c.nid)),...Object.keys(S.ic).filter(live).map(k=>({nid:k,n:S.ic[k].name,x:pos(k).x,y:pos(k).y,is:isle(pos(k).x,pos(k).y)}))];const N=acc.length;
- C.forEach((z,i)=>{let m=REACH,k=-1;const t=trueK(z.y);acc.forEach((o,q)=>{if(o.is!==z.is)return;const d=Math.hypot(o.x-z.x,o.y-z.y)*t;if(d<m){m=d;k=q}});ZA[i]=k;ZT[i]=k<0?0:m*1.3/LOCAL});
+ // 町の中の点ごとに最寄りの乗り口を選ぶ。1つの町が複数のICを分け合う
+ C.forEach((z,i)=>{const t=trueK(z.y),M=new Map,R0=acc.map((o,q)=>[q,o.is===z.is?Math.hypot(o.x-z.x,o.y-z.y)*t:1/0]).filter(o=>o[1]<REACH+z.r);for(const p of z.pts){let m=REACH,k=-1;for(const[q]of R0){const d=Math.hypot(acc[q].x-p[0],acc[q].y-p[1])*t;if(d<m){m=d;k=q}}p[2]=k<0?-1:m*1.3/z.v;if(k<0)continue;const w=M.get(k)||{k,n:0,t:0};w.n++;w.t+=p[2];M.set(k,w)}
+  const L=[...M.values()].map(w=>({k:w.k,s:w.n/z.pts.length,t:w.t/w.n})).sort((a,b)=>b.s-a.s);ZL[i]=L;ZA[i]=L.length?L[0].k:-1;ZT[i]=L.length?L[0].t:0});
  for(let it=0;it<4;it++){const T=new Float32Array(N*N).fill(-1),F=new Float32Array(N*N),Y=new Float32Array(N*N),H=[];
   for(let a=0;a<N;a++){const{d,from}=dijkstra(acc[a].nid);for(let b=a+1;b<N;b++){const k=acc[b].nid;if(d[k]===undefined)continue;for(const o of[acc[a],acc[b]])if(o.i!==undefined)conn.add(o.i);
-   const path=[];let u=k,len=0;while(u!==acc[a].nid){const[p,e]=from[u];path.push([e,e.a===p?1:-1]);len+=e.len;u=p}const q=a*N+b;T[q]=d[k]/SP;Y[q]=fare(len);H[q]={path,len}}}
-  for(const p of PR){let a=ZA[p.i],b=ZA[p.j];if(a<0||b<0||a===b)continue;if(a>b)[a,b]=[b,a];const q=a*N+b;if(T[q]<0)continue;const sh=share(T[q]+ACC+ZT[p.i]+ZT[p.j],Y[q],p.tl)/4;p.s+=sh;p.th=T[q]+ACC+ZT[p.i]+ZT[p.j];F[q]+=p.W*sh}
+   const path=[],W1=tally();let u=k;while(u!==acc[a].nid){const[p,e]=from[u];path.push([e,e.a===p?1:-1]);tadd(W1,e);u=p}const q=a*N+b,len=W1.len;T[q]=W1.t+endT(acc[a].nid)+endT(k);Y[q]=fareOf(W1);H[q]={path,len}}}
+  for(const p of PR){const A=ZL[p.i],B=ZL[p.j];if(!A.length||!B.length)continue;const one=p.W<.25;for(const u of A){for(const v of B){if(u.k!==v.k){const q=u.k<v.k?u.k*N+v.k:v.k*N+u.k;if(T[q]>=0){const th=T[q]+u.t+v.t,w=one?1:u.s*v.s,sh=w*share(th,Y[q],p.tl)/4;p.s+=sh;if(it===3&&th<p.th)p.th=th;F[q]+=p.W*sh}}if(one)break}if(one)break}}
+  // 同じ町の中の移動（都市高速のおもな使われ方）
+  for(let i=0;i<C.length;i++){const A=ZL[i];if(A.length<2||!C[i].in)continue;for(let x=0;x<A.length;x++)for(let y=x+1;y<A.length;y++){const u=A[x],v=A[y],q=u.k<v.k?u.k*N+v.k:v.k*N+u.k;if(T[q]<0)continue;const d=Math.hypot(acc[u.k].x-acc[v.k].x,acc[u.k].y-acc[v.k].y)*trueK(C[i].y);F[q]+=C[i].in*2*u.s*v.s*share(T[q]+(u.t+v.t)*.7,Y[q],d*1.35/20+.08)/4}}
   for(let q=0;q<F.length;q++)if(F[q]>.002){const{path,len}=H[q];path.reverse();routes.push({a:acc[Math.floor(q/N)],b:acc[q%N],path,len,w:F[q],toll:Y[q]});for(const[e]of path)e.f+=F[q]}
-  edges.forEach(e=>e.v=1/(1+.6*Math.pow(e.f*(4/(it+1))/e.cap,3)))}
- edges.forEach(e=>e.v=Math.max(.13,1/(1+.6*Math.pow(e.f/e.cap,3))));
+  edges.forEach(e=>e.v=e.q/(1+.6*Math.pow(e.f*(4/(it+1))/e.cap,3)))}
+ edges.forEach(e=>e.v=Math.max(.13,e.q/(1+.6*Math.pow(e.f/e.cap,3))));
  let s=0,all=0;cum=routes.map(r=>{let t=0;for(const[e]of r.path)t+=e.len/e.v;all+=r.w*r.len;return s+=r.w});
  const km=kmN();target=routes.length?Math.round(Math.min(900,20+km*.12+all*.0011)):0;
  $('use').textContent=(s/100).toLocaleString('ja-JP',{maximumFractionDigits:1});
@@ -405,12 +425,40 @@ const chain=(name,s)=>addRoad(s.split(' ').map(q=>q.includes(',')?addNode(...pro
 const presets={p1(){chain('東海道の高速','東京 川崎 横浜 厚木 御殿場 沼津 富士 静岡 138.17,34.84 掛川 浜松 豊橋 岡崎 名古屋 大垣 彦根 大津 京都 大阪 神戸');
  chain('山あいの高速','東京 立川 八王子 139.2,35.62 大月 甲府 諏訪 137.99,36.04');const h=S.roads[1].n[3],o=S.roads[1].n[7];
  chain('信濃の高速','名古屋 多治見 中津川 飯田 伊那 東京 松本 長野');S.roads[2].n[5]=o;chain('環状の高速','横浜 相模原 139.2,35.49 東京 139.24,35.76 川越 さいたま 柏 成田');S.roads[3].n[3]=h;chain('伊勢の高速','名古屋 四日市 津 松阪 伊勢');
- S.jct[h]={t:'loop',name:'八王子JCT'};S.jct[o]={t:'loop',name:'岡谷JCT'};S.jct[cid('名古屋')]={t:'turbine'};S.roads[3].lv=1;S.roads[4].ln=2;['E1','E20','E19','C4','E23'].forEach((n,i)=>S.roads[i].no=n)},
+ S.jct[h]={t:'loop',name:'八王子JCT'};S.jct[o]={t:'loop',name:'岡谷JCT'};S.jct[cid('名古屋')]={t:'turbine'};S.roads[3].lv=1;S.roads[4].ln=2;chain('湾岸の都市高速','横浜 羽田空港 139.81,35.63 舞浜 船橋 千葉');S.roads[5].ty='u';S.roads[5].no='B';S.roads[5].lv=1;['E1','E20','E19','C4','E23'].forEach((n,i)=>S.roads[i].no=n)},
 p2(){presets.p1();chain('東北の高速','東京 さいたま 小山 宇都宮 那須塩原 白河 郡山 福島 仙台 一関 北上 盛岡 140.95,40.15 140.72,40.4 弘前 青森');chain('海峡の橋','青森 140.55,41.1 140.45,41.55 函館 140.62,42.05 140.35,42.3 140.45,42.52 室蘭 苫小牧 千歳 札幌 岩見沢 滝川 旭川');
  chain('山陽の高速','神戸 明石 姫路 岡山 倉敷 福山 尾道 東広島 広島 岩国 周南 山口 下関 北九州 福岡 久留米 大牟田 熊本 八代 人吉 霧島 鹿児島');chain('瀬戸の橋','倉敷 133.81,34.42 丸亀 新居浜 松山');chain('鳴門の橋','明石 134.99,34.56 洲本 鳴門 徳島');chain('讃岐の高速','丸亀 高松 鳴門');
- chain('北陸の高速','彦根 長浜 敦賀 福井 小松 金沢 高岡 富山 魚津 137.8,37 上越 柏崎 長岡 新潟');['E4','E5','E2','E30','E28','E11','E8'].forEach((n,i)=>S.roads[5+i].no=n)}};
+ chain('北陸の高速','彦根 長浜 敦賀 福井 小松 金沢 高岡 富山 魚津 137.8,37 上越 柏崎 長岡 新潟');['E4','E5','E2','E30','E28','E11','E8'].forEach((n,i)=>S.roads[6+i].no=n)}};
 const load=k=>{push();S={nodes:{},roads:[],seq:1,jct:{},toll:S.toll??1};presets[k]?.();cars=[];build();prefill();sel=null;card();shut()};
-const prefill=()=>{for(let i=cars.length;i<target;i++)spawn(true)};
+// ---- 車の量：画面に見えている範囲へ、交通量に応じた密度で走らせる ----
+let qual=1,amount=1,rtFor=null;try{amount=+(localStorage.getItem('kosoku-cars')||1)||1}catch{}
+const small=()=>z<3.1,realD=e=>e.f*100/24/(SP*e.v); // 1kmあたりの実際の台数
+// 見た目の上限：車間が車の長さの何倍か。空いた道ほど広くあける
+const dens=e=>{const x=Math.min(1,e.f/e.cap/1.3),l=carL(),vis=small()?z*2/(l*(z<1.5?.5:.72))*Math.min(1,Math.sqrt(x)*1.1):z*e.ln/(l*(1.9+4*(1-x)));return Math.min(realD(e)*1.6,vis)*amount};
+function carOn(e,s,old){if(rtFor!==routes){rtFor=routes;for(const q of edges)q.rt=q.rc=null;routes.forEach((r,i)=>{for(const[q]of r.path)(q.rt??=[]).push(i)})}if(!e.rt)return null;if(!e.rc){let t=0;e.rc=e.rt.map(i=>t+=routes[i].w)}
+ const r=Math.random()*e.rc[e.rc.length-1];let lo=0,hi=e.rc.length-1;while(lo<hi){const m=lo+hi>>1;e.rc[m]<r?lo=m+1:hi=m}
+ const Q=routes[e.rt[lo]],rev=Math.random()<.5,path=rev?Q.path.map(([q,d])=>[q,-d]).reverse():Q.path.slice(),i=path.findIndex(p=>p[0]===e);
+ const c={path,i,s:path[i][1]>0?s:e.len-s,from:rev?Q.b:Q.a,to:rev?Q.a:Q.b,lane:Math.pow(Math.random(),.7),sp:.85+Math.random()*.35,truck:Math.random()<.2,col:['#fff','#fff','#d8dde0','#22282c','#e5371f','#1f6fd6','#ffc21f'][Math.random()*7|0],age:old?1:0,fac:1};
+ if(!c.truck&&Math.random()<.35)for(let k=i+1;k<path.length;k++){const[q,d]=path[k],n=d>0?q.a:q.b;if(sas[n]){c.rest=n;break}}
+ cars.push(c);return c}
+function populate(all){if(!W)return;if(!routes.length){cars=[];return}
+ const M=90,[x0,y0]=s2w(-M,-M),[x1,y1]=s2w(W+M,H+M),iv=[];let want=0;
+ for(const e of edges){if(e.wip||e.f<.02||e.bb[0]>x1||e.bb[2]<x0||e.bb[1]>y1||e.bb[3]<y0)continue;const D=dens(e);let a=-1;const P=e.pts,end=b=>{if(a>=0){const w=(b-a)*D;want+=w;iv.push([e,a,b,want]);a=-1}};
+  for(let i=1;i<P.length;i++){const p=P[i-1],q=P[i],on=Math.max(p[0],q[0])>x0&&Math.min(p[0],q[0])<x1&&Math.max(p[1],q[1])>y0&&Math.min(p[1],q[1])<y1;if(on){if(a<0)a=p[2]}else end(p[2])}end(e.len)}
+ let have=0;cars=cars.filter(c=>{if(c===fol)return true;const q=carXY(c);if(q[0]<x0||q[0]>x1||q[1]<y0||q[1]>y1)return false;have++;return true});
+ const cap=(small()?3200:1000)*qual*Math.sqrt(amount),goal=Math.min(cap,want);let n=goal-have;
+ if(n<-goal*.3){let k=-n|0;cars=cars.filter(c=>c===fol||k<=0||Math.random()>.35||(k--,false));return}
+ if(!iv.length||n<1)return;const lack=n/goal;if(!all)n=Math.min(n,Math.max(3,n*.16));
+ for(let k=0;k<n;k++){let e,s;for(let t=0;t<(lack<.35&&!all?6:1);t++){const r=Math.random()*want;let lo=0,hi=iv.length-1;while(lo<hi){const m=lo+hi>>1;iv[m][3]<r?lo=m+1:hi=m}const v=iv[lo];e=v[0];s=v[1]+Math.random()*(v[2]-v[1]);const q=at(e,s),[a,b]=w2s(q[0],q[1]);if(a<0||b<0||a>W||b>H)break}carOn(e,s,all)}}
+// 前の車に詰まったら車線を変えるか、速度を落とす
+function flow(dt){if(z<3.2){for(const c of cars)c.fac=1;return}const G=new Map,key=(e,d,l)=>(e.id*2+(d>0?1:0))*4+l,len=c=>carL()*(c.truck?1.6:1);
+ for(const c of cars){if(c.wait>0)continue;const[e,d]=c.path[c.i],nl=e.ln/2;c.li=Math.min(nl-1,Math.floor(c.lane*nl));const k=key(e,d,c.li);let g1=G.get(k);if(!g1)G.set(k,g1=[]);g1.push(c)}
+ for(const L of G.values())L.sort((a,b)=>a.s-b.s);
+ for(const L of G.values())for(let i=0;i<L.length;i++){const c=L[i],f=L[i+1];if(c.lcd>0)c.lcd-=dt;let t=1;if(f){const need=(len(c)+len(f))/2+5,gap=(f.s-c.s)*z;if(gap<need*2.4){t=Math.min(1,Math.max(0,(gap/need-1)/1.4));const lead=f.sp*(f.fac??1)/c.sp;t=Math.min(1,t+(1-t)*Math.min(1,lead)*(gap<need?.55:.95));
+    const[e,d]=c.path[c.i],nl=e.ln/2;if(nl>1&&!(c.lcd>0)&&c.sp>f.sp*(f.fac??1)){for(const m of[c.li-1,c.li+1]){if(m<0||m>=nl)continue;const O=G.get(key(e,d,m));if(O&&O.some(o=>Math.abs(o.s-c.s)*z<need*1.25))continue;c.lane=(m+.5)/nl;c.lcd=2.5;break}}}}
+  c.fac=(c.fac??1)+(t-(c.fac??1))*Math.min(1,dt*5)}}
+const carL=()=>Math.max(3.4,Math.min(lod()?Math.max(9,z*.03):15,2.6+z*1.1));
+const prefill=()=>populate(true);
 
 // ---- 視点 ----
 let fly=null,tour=0,W=0,H=0,z=1,cx=0,cy=0,night=matchMedia('(prefers-color-scheme:dark)').matches,mode='view',speed=1,sel=null,stroke=null,tapEnd=null,fol=null,follow=false,sized=false;
@@ -430,7 +478,7 @@ const snapAt=(x,y,r=24)=>{ // 都市 > 節点 > 道路の途中
 const edgeAt=(x,y,r,rid)=>{const[wx,wy]=s2w(x,y);let b=null,bd=r/z;for(const e of edges)if(rid===undefined||e.road.id===rid)for(let i=1;i<e.pts.length;i++){const p=e.pts[i-1],q=e.pts[i],d=segD(wx,wy,p,q);if(d<bd){bd=d;const dx=q[0]-p[0],dy=q[1]-p[1],t=Math.max(0,Math.min(1,((wx-p[0])*dx+(wy-p[1])*dy)/(dx*dx+dy*dy||1)));b={e,x:p[0]+dx*t,y:p[1]+dy*t}}}return b};
 const realize=s=>{if(s.id)return s.id;const id=addNode(s.x,s.y);if(s.edge)split(s.edge,id);return id};
 // 行き止まりの端につながる線は、その路線の続きにする
-const cont=(...ids)=>{for(const id of ids){const L=S.roads.filter(r=>r.n.includes(id));if(L.length===1&&ends(L[0]).includes(id)&&L[0].n.filter(k=>k===id).length===1)return{g:L[0].g,name:L[0].name,no:L[0].no}}return null};
+const cont=(...ids)=>{for(const id of ids){const L=S.roads.filter(r=>r.n.includes(id));if(L.length===1&&L[0].ty===pen.ty&&ends(L[0]).includes(id)&&L[0].n.filter(k=>k===id).length===1)return{g:L[0].g,name:L[0].name,no:L[0].no,ty:L[0].ty,tf:L[0].tf}}return null};
 const told=c=>{if(c)notice('「'+c.name+'」の続きとしてつなぎました。別の路線にするには、道路をタップして「別路線にする」')};
 // keep: いまの曲線の形を保ったまま分ける
 const split=(ed,id,keep)=>{const{a,b}=ed;if(ed.geo||keep){const N=pos(id);let k=1,m=1/0;for(let i=1;i<ed.pts.length;i++){const d=segD(N.x,N.y,ed.pts[i-1],ed.pts[i]);if(d<m){m=d;k=i}}const c=[N.x,N.y],far=q=>Math.hypot(q[0]-c[0],q[1]-c[1])>.004,xy=q=>[+q[0].toFixed(4),+q[1].toFixed(4)];
@@ -447,7 +495,7 @@ function finishStroke(P){
  const co=cont(a,b);if(addRoad([a,...mid,b],null,{...pen,...co,...wipOpt()})){undo.push(before);sel=null;build();return co}else{S=JSON.parse(before);build()}}
 let tapRoad=null;
 const pen={lv:'a',ln:4};
-const penUI=()=>{$('plv').textContent='高さ：'+LV[pen.lv];$('pln').textContent='車線：'+pen.ln+'車線'};
+const penUI=()=>{$('pty').textContent=pen.ty==='u'?'都市高速':'高速道路';$('pty').style.background=sgn(pen.ty==='u');$('plv').textContent=pen.lv==='a'?'高さ自動':LV[pen.lv];$('pln').textContent=pen.ln+'車線'};
 // 道路rの上の点を節点にする。近くに節点があればそれを使う
 function nodeOn(r,p){const near=r.n.find(k=>Math.hypot(pos(k).x-p.x,pos(k).y-p.y)<.15);if(near)return near;const q=edgeAt(...w2s(p.x,p.y),40,r.id)||edgeAt(...w2s(p.x,p.y),40);if(!q)return null;const id=addNode(q.x,q.y);split(q.e,id,true);return id}
 function cutRoad(rid,p){const r=S.roads.find(r=>r.id===rid),bk=JSON.stringify(S),id=nodeOn(r,p),i=id?r.n.indexOf(id):-1;
@@ -456,7 +504,7 @@ function cutRoad(rid,p){const r=S.roads.find(r=>r.id===rid),bk=JSON.stringify(S)
 function placeName(x,y){const[a,b]=w2s(x,y);let best=null,m=1/0;if(mapOK&&places.length)try{for(const f of map.queryRenderedFeatures([[a-110,b-110],[a+110,b+110]],{layers:places})){const t=f.properties||{},n=t['name:ja']||t.name;if(!n||f.geometry.type!=='Point'||/country|state|continent|province/.test(t.class))continue;const[u,v]=w2s(...proj(...f.geometry.coordinates)),d=Math.hypot(u-a,v-b);if(d<m){m=d;best={name:String(n).slice(0,20),p:({city:10,town:4,suburb:4,quarter:2,neighbourhood:1.5,village:1})[t.class]||2}}}}catch{}
  if(best)return best;const c=C.reduce((p,q)=>Math.hypot(q.x-x,q.y-y)<Math.hypot(p.x-x,p.y-y)?q:p);if(!adj[c.nid]&&!Object.values(S.ic).some(q=>q.name===c.n))return{name:c.n,p:2};let i=2;while(Object.values(S.ic).some(q=>q.name===c.n+' 第'+i))i++;return{name:c.n+' 第'+i,p:2}}
 function addIC(rid,p,nm){const r=S.roads.find(r=>r.id===rid),bk=JSON.stringify(S),id=nodeOn(r,p),q=id&&pos(id);
- if(!id||id[0]==='c'||S.ic[id]||jn[id]||[...Object.values(icn),...Object.values(jn)].some(o=>o.id!==id&&Math.hypot(o.x-q.x,o.y-q.y)<.7)){S=JSON.parse(bk);build();notice('別のICやJCTに近すぎます。700mほど離してください');return}
+ if(!id||id[0]==='c'||S.ic[id]||jn[id]||[...Object.values(icn),...Object.values(jn)].some(o=>o.id!==id&&Math.hypot(o.x-q.x,o.y-q.y)<(r.ty==='u'?.45:.7))){S=JSON.parse(bk);build();notice('別のICやJCTに近すぎます。もう少し離してください');return}
  undo.push(bk);S.ic[id]=nm&&!Object.values(S.ic).some(o=>o.name===nm)?{name:nm,p:2}:placeName(q.x,q.y);build();if(!S.ic[id])return;sel={ic:id};card();if(!lod())flyTo(icn[id]||{...q,R:.3})}
 // 周りの地形から特色を決める
 function themes(x,y){const T=[],near=(L,r)=>Array.from({length:8},(_,i)=>[x+r*Math.cos(i*Math.PI/4),y+r*Math.sin(i*Math.PI/4)]).filter(p=>L(...p)).length;
@@ -476,7 +524,7 @@ function twin(rid){const r=S.roads.find(r=>r.id===rid),P=[],a=r.n[0],b=r.n[r.n.l
  const Q=[];for(let i=0;i<P.length;i++){Q.push([...P[i],cum[i]]);if(i<P.length-1){const l=cum[i+1]-cum[i],near=cum[i]<1||cum[i+1]>T-1,n=near?Math.ceil(l/.08):1;for(let k=1;k<n;k++)Q.push([P[i][0]+(P[i+1][0]-P[i][0])*k/n,P[i][1]+(P[i+1][1]-P[i][1])*k/n,cum[i]+l*k/n])}}
  const no=S.roads.filter(q=>q.par===(r.par??rid)).length+1,off=.125*Math.ceil(no/2)*(no%2?1:-1),O=Q.map((q,i)=>{const u=Q[Math.max(0,i-1)],v=Q[Math.min(Q.length-1,i+1)],l=Math.hypot(v[0]-u[0],v[1]-u[1])||1,t=Math.min(1,Math.min(q[2],T-q[2])/.8),w=off*t*t*(3-2*t);return[+(q[0]+(v[1]-u[1])/l*w).toFixed(4),+(q[1]-(v[0]-u[0])/l*w).toFixed(4)]});
  push();const m=O.findIndex((_,i)=>Q[i][2]>=T/2),id=addNode(...O[m]);S.geo[kk(a,id)]={a,p:O.slice(0,m+1)};S.geo[kk(id,b)]={a:id,p:O.slice(m)};
- addRoad([a,id,b],r.name.slice(0,24)+' 新線',{lv:lvOf(r),ln:lnOf(r),par:r.par??rid,no:/^[A-Z]\d+$/.test(r.no)&&!S.roads.some(q=>q.no===r.no+'A')?r.no+'A':null,...wipOpt()});const cnt=S.roads.length;build();if(S.roads.length<cnt)return;sel={road:S.roads[S.roads.length-1].id};card();notice('となりに並行する道を引きました')}
+ addRoad([a,id,b],r.name.slice(0,24)+' 新線',{lv:lvOf(r),ln:lnOf(r),ty:r.ty,tf:r.tf,par:r.par??rid,no:/^[A-Z]?\d+$/.test(r.no)&&!S.roads.some(q=>q.no===r.no+'A')?r.no+'A':null,...wipOpt()});const cnt=S.roads.length;build();if(S.roads.length<cnt)return;sel={road:S.roads[S.roads.length-1].id};card();notice('となりに並行する道を引きました')}
 function tapDraw(x,y){let co=null;const s=snapAt(x,y);
  if(!tapEnd){tapEnd={...s};delete tapEnd.edge;if(s.edge)tapEnd.late=true;tapRoad=null}
  else{const before=JSON.stringify(S);let a=tapEnd.id;if(!a||!pos(a)){const t=snapAt(...w2s(tapEnd.x,tapEnd.y),6);a=realize(t);if(t.edge)build()}
@@ -493,7 +541,7 @@ cv.addEventListener('pointermove',e=>{const o=ptr.get(e.pointerId);if(!o)return;
  if(!start)return;if(Math.hypot(n[0]-start.x,n[1]-start.y)>8)start.moved=true;
  if(start.grab){if(!start.moved)return;if(!drag&&!dragStart(start.grab)){start=null;return}const a=s2w(start.x,start.y),b=s2w(...n);drag.dx=b[0]-a[0];drag.dy=b[1]-a[1];return}
  if(start.pan){if(start.moved){cx-=(n[0]-o[0])/z;cy-=(n[1]-o[1])/z;if(follow)setFollow(false)}}
- else if(stroke){const l=w2s(...stroke[stroke.length-1]);if(Math.hypot(n[0]-l[0],n[1]-l[1])>3){const a=stroke[stroke.length-1],b=s2w(...n);stroke.push(b);if(biz){const d=Math.hypot(b[0]-a[0],b[1]-a[1])*trueK(b[1]);if(stroke.length===2)est=[0,0];est[0]+=d;est[1]+=d*KM_COST[eff(kind((a[0]+b[0])/2,(a[1]+b[1])/2),pen.lv)]*LN_COST[pen.ln];$('tipt').textContent='約'+fmt(est[0])+'km、建設費 約'+fmt(est[1])+'億円'+(est[1]>B.cash?'（資金が足りません）':'（資金 '+fmt(B.cash)+'億円）')}}}});
+ else if(stroke){const l=w2s(...stroke[stroke.length-1]);if(Math.hypot(n[0]-l[0],n[1]-l[1])>3){const a=stroke[stroke.length-1],b=s2w(...n);stroke.push(b);if(biz){const d=Math.hypot(b[0]-a[0],b[1]-a[1])*trueK(b[1]);if(stroke.length===2)est=[0,0];est[0]+=d;est[1]+=d*KM_COST[eff(kind((a[0]+b[0])/2,(a[1]+b[1])/2),pen.lv)]*LN_COST[pen.ln]*(pen.ty==='u'?1.2:1);$('tipt').textContent='約'+fmt(est[0])+'km、建設費 約'+fmt(est[1])+'億円'+(est[1]>B.cash?'（資金が足りません）':'（資金 '+fmt(B.cash)+'億円）')}}}});
 const end=e=>{if(!ptr.delete(e.pointerId))return;if(ptr.size)return;pinch=null;const s=start,k=stroke;start=stroke=null;if(!s||e.type==='pointercancel'){dragCancel();return}
  if(s.grab){if(drag)dragEnd();else{sel.node=s.grab.id&&S.nodes[s.grab.id]?s.grab.id:null;card()}return}
  if(s.pan){if(!s.moved)pick(s.x,s.y)}else if(s.moved&&k.length>2){tapEnd=null;const co=finishStroke(k);tip();told(co)}else tapDraw(s.x,s.y)};
@@ -504,6 +552,28 @@ cv.addEventListener('wheel',e=>{e.preventDefault();fly=null;zoomAt(Math.exp(-e.d
 // 路線全体と周りが見えるように引く
 const showGroup=r=>{setFollow(false);const B=[1/0,1/0,-1/0,-1/0];for(const e of edges)if(e.road.g===r.g)for(const i of[0,1]){B[i]=Math.min(B[i],e.bb[i]);B[i+2]=Math.max(B[i+2],e.bb[i+2])}if(B[0]===1/0)return;
  const h=$('dock').getBoundingClientRect().top-110,fz=Math.max(.3,Math.min(z,Math.min((W-120)/(B[2]-B[0]+1),h/(B[3]-B[1]+1))*.62));fly={x:(B[0]+B[2])/2,y:(B[1]+B[3])/2+(H/2-clearY())/fz,z:fz}};
+// ---- 路線一覧 ----
+let openG=null;
+function routeStats(){const M=new Map;for(const r of S.roads){let m=M.get(r.g);if(!m)M.set(r.g,m={g:r.g,r,L:[],len:0,fl:0,mx:0,rev:0,wip:0});m.L.push(r);if(r.wip)m.wip++}
+ for(const e of edges){const m=M.get(e.road.g);if(!m)continue;m.len+=e.len;m.fl+=e.f*e.len;m.mx=Math.max(m.mx,e.f/e.cap)}
+ for(const R1 of routes){let t=0;for(const[e]of R1.path)t+=e.len*e.tf;if(!t)continue;const k=R1.w*R1.toll/t;for(const[e]of R1.path){const m=M.get(e.road.g);if(m)m.rev+=k*e.len*e.tf}}
+ return[...M.values()].sort((a,b)=>b.len-a.len)}
+function listPanel(){const k=$('rlist'),top=k.scrollTop,Q=routeStats();k.textContent='';const el=(t,p,o={})=>p.appendChild(Object.assign(document.createElement(t),o)),h=el('h2',k,{textContent:'路線一覧'});el('small',h,{textContent:Q.length+'路線、'+Math.round(Q.reduce((s,m)=>s+m.len,0)).toLocaleString()+' km'});
+ if(!Q.length)el('p',k,{className:'em',textContent:'まだ路線がありません。「引く」で最初の1本を引いてみましょう。'});listG=openG;
+ for(const m of Q){const r=m.r,u=r.ty==='u',box=el('div',k,{className:'rt'}),b=el('button',box,{className:'rh'}),on=openG===m.g;b.setAttribute('aria-expanded',on);box.style.setProperty('--sg',sgn(u));
+  el('span',b,{className:'no',textContent:r.no});const c=el('span',b,{className:'nm',textContent:r.name});el('span',c,{className:'sb',textContent:Math.round(m.len)+' km・'+m.L.length+'区間・'+(m.wip===m.L.length?'工事中':m.mx>1.7?'大渋滞':m.mx>1.05?'渋滞あり':'順調')});
+  const v=el('span',b,{className:'rv',textContent:biz?'年 '+fmt(m.rev*100*365/1e8*GAIN)+'億円':(m.fl/(m.len||1)/100).toFixed(1)+'万台'});el('span',v,{className:'sb',textContent:'料金 '+(r.tf===undefined?'共通':(TOLL.find(t=>t[1]===r.tf)||TOLL[0])[0])});
+  b.onclick=()=>{openG=on?null:m.g;listPanel()};if(!on)continue;
+  const d=el('div',box,{className:'bd'}),all=f=>{push();for(const q of S.roads)if(q.g===m.g)f(q);cars=[];build();prefill();listPanel()},n=el('div',d,{className:'in'}),i1=el('input',n,{id:'lno',value:r.no,maxLength:4,ariaLabel:'路線番号'}),i2=el('input',n,{id:'lname',value:r.name,maxLength:30,ariaLabel:'路線名'});
+  i1.onchange=()=>{const v=i1.value.normalize('NFKC').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4);if(v&&v!==r.no)all(q=>q.no=v);else i1.value=r.no};i2.onchange=()=>{const v=i2.value.trim();if(v&&v!==r.name)all(q=>q.name=v);else i2.value=r.name};
+  const seg=(t,items,cur,fn)=>{el('span',d,{className:'lb',textContent:t});const s1=el('div',d,{className:'seg'});s1.setAttribute('role','group');s1.setAttribute('aria-label',t);for(const[x,l]of items){const b=el('button',s1,{textContent:l});b.setAttribute('aria-pressed',x===cur);b.onclick=()=>{if(x!==cur)fn(x)}}};
+  seg('種類',[[undefined,'高速道路'],['u','都市高速']],r.ty,x=>{const no=/^E\d+$/.test(r.no)&&x==='u'||/^\d+$/.test(r.no)&&!x?newNo(x):r.no,nm=autoName(r.name)?newName(x):r.name;all(q=>{q.ty=x;q.no=no;q.name=nm})});
+  seg('この路線の料金',[[undefined,'共通'],...[...TOLL].sort((a,b)=>a[1]-b[1]).map(([t,v])=>[v,t])],r.tf,x=>all(q=>q.tf=x));
+  const w=el('div',d,{className:'two'});el('button',w,{id:'lgo',textContent:'地図で見る'}).onclick=()=>{setMode('view');sel={road:r.id};card();tip();showGroup(r)};
+  const x=el('button',w,{id:'ldel',textContent:'路線ごと撤去'});x.onclick=()=>{if(x.dataset.ok){push();S.roads=S.roads.filter(q=>q.g!==m.g);openG=null;build();listPanel()}else{x.dataset.ok=1;x.className='warn';x.textContent='本当に撤去する'}}}
+ if(Q.length)el('p',k,{className:'em',textContent:'「共通」は、'+(biz?'「経営」':'「設定」')+'の料金（今は'+(TOLL.find(t=>t[1]===(S.toll??1))||TOLL[0])[0]+'）に合わせます。'}).style.fontSize='13px';k.scrollTop=top}
+const openList=g=>{shut();sel=null;card();openG=g??null;$('rlist').hidden=false;$('mList').setAttribute('aria-expanded',true);listPanel()};
+$('mList').onclick=()=>{if(cer)return;if($('rlist').hidden){if(mode==='draw')setMode('view');openList()}else shut()};
 // ---- 開通式 ----
 let cer=null,bits=[];
 const wips=()=>S.roads.filter(r=>r.wip);
@@ -517,8 +587,8 @@ const shot=()=>({t:PR.map(p=>Math.min(p.tl,p.th)),use:routes.reduce((s,r)=>s+r.w
 function openRoads(){const L=wips();if(!L.length||cer)return;setMode('view');setFollow(false);sel=null;card();shut();tapRoad=null;const T=mainLine(L);if(!T.length)return;
  let x0=1/0,y0=1/0,x1=-1/0,y1=-1/0;for(const t of T)for(const q of t.pts){x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1])}
  const fz=Math.max(.3,Math.min(60,(W-90)/(x1-x0+.5),(H-330)/(y1-y0+.5))),r=L.reduce((a,b)=>lenOf(b)>lenOf(a)?b:a);
- cer={T,m:T[0],ids:new Set(L.map(r=>r.id)),g:r.g,no:r.no,phase:1,t:0,before:shot(),wide:{x:(x0+x1)/2,y:(y0+y1)/2,z:fz},s:0};
- $('cno').textContent=r.no;$('cname').textContent=autoName(r.name)?'まもなく開通':r.name;$('cnext').textContent='';$('wip').hidden=true;
+ cer={T,m:T[0],ids:new Set(L.map(r=>r.id)),g:r.g,no:r.no,u:r.ty==='u',phase:1,t:0,before:shot(),wide:{x:(x0+x1)/2,y:(y0+y1)/2,z:fz},s:0};
+ $('cno').textContent=r.no;$('csign').style.setProperty('--sg',sgn(r.ty==='u'));$('cname').textContent=autoName(r.name)?'まもなく開通':r.name;$('cnext').textContent='';$('wip').hidden=true;
  if(matchMedia('(prefers-reduced-motion:reduce)').matches){commitOpen();endOpen();return}
  document.body.classList.add('cinema');$('cine').hidden=false;fly={...cer.wide}}
 function commitOpen(){if(cer.done)return;cer.done=true;push();for(const r of S.roads)if(cer.ids.has(r.id))delete r.wip;build();cer.after=shot()}
@@ -531,12 +601,12 @@ function cerStep(dt){const c=cer,m=c.m;c.t+=dt;
   const n=m.stops.find(p=>p[0]>c.s+.01);$('cnext').textContent=n?'次は '+n[1]:'';if(c.t>c.dur+.7)endOpen()}}
 // 光が走る線と、一番乗りの車列
 function cerDraw(){const c=cer;if(c.phase===1&&c.f>0){for(const t of c.T){const b=t.len*sm(c.f);if(b<=0)continue;g.lineCap=g.lineJoin='round';const line=()=>{g.beginPath();for(const q of t.pts){if(q[2]>b)break;g.lineTo(...w2s(q[0],q[1]))}const e=at(t,b);g.lineTo(...w2s(e[0],e[1]))};
-   for(const[w,k]of[[20,'#2bd3a833'],[11,'#ffffff'],[7,'#00a583']]){line();g.lineWidth=w;g.strokeStyle=k;g.stroke()}const e=w2s(...at(t,b));if(c.f<1){g.fillStyle='#ffffffaa';g.beginPath();g.arc(...e,13,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(...e,7,0,7);g.fill()}}}
+   for(const[w,k]of[[20,c.u?'#4d9bff33':'#2bd3a833'],[11,'#ffffff'],[7,c.u?'#2a78dd':'#00a583']]){line();g.lineWidth=w;g.strokeStyle=k;g.stroke()}const e=w2s(...at(t,b));if(c.f<1){g.fillStyle='#ffffffaa';g.beginPath();g.arc(...e,13,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(...e,7,0,7);g.fill()}}}
  if(c.phase===2){const m=c.m,col=['#ffb400','#fff','#1f6fd6','#e5371f','#fff','#22282c','#d8dde0'];for(let i=6;i>=0;i--){const s=c.s-i*34/z;if(s<0)continue;const q=at(m,Math.max(0,s)),[x,y]=w2s(q[0],q[1]),l=Math.hypot(q[2],q[3])||1,ux=q[2]/l,uy=q[3]/l,o=Math.max(3,Math.min(9,W0*z*.3)),k=i?1:1.25;g.save();g.translate(x+uy*o,y-ux*o);g.rotate(Math.atan2(uy,ux));
    if(night||!i){g.fillStyle='rgba(255,240,180,.4)';g.beginPath();g.moveTo(8,-2);g.lineTo(34,-9);g.lineTo(34,9);g.lineTo(8,2);g.fill()}g.scale(k,k);g.fillStyle=col[i];g.strokeStyle='#0009';g.lineWidth=.8;g.beginPath();g.roundRect?g.roundRect(-9,-4,18,8,2.6):g.rect(-9,-4,18,8);g.fill();g.stroke();g.fillStyle='#1c2b33';g.fillRect(-1.5,-3,5,6);g.restore()}}}
 function bitsDraw(dt){if(!bits.length)return;for(const b of bits){b.l-=dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.a+=b.w*dt;g.save();g.globalAlpha=Math.max(0,Math.min(1,b.l));g.translate(b.x,b.y);g.rotate(b.a);g.fillStyle=b.c;g.fillRect(-4,-2.5*Math.cos(b.a*1.7),8,5*Math.cos(b.a*1.7)||1);g.restore()}bits=bits.filter(b=>b.l>0&&b.y<H+20)}
 // 開通の成果
-function result(c){const k=$('openc'),A=c.before,B1=c.after,el=(t,p,o={})=>p.appendChild(Object.assign(document.createElement(t),o));k.textContent='';k.hidden=false;const r=S.roads.find(r=>r.g===c.g),h=el('h2',k);el('b',h,{textContent:c.no});h.append(!r||autoName(r.name)?'開通しました':r.name+' 開通');
+function result(c){const k=$('openc'),A=c.before,B1=c.after,el=(t,p,o={})=>p.appendChild(Object.assign(document.createElement(t),o));k.textContent='';k.hidden=false;const r=S.roads.find(r=>r.g===c.g),h=el('h2',k);el('b',h,{textContent:c.no});h.style.setProperty('--sg',sgn(r&&r.ty==='u'));h.append(!r||autoName(r.name)?'開通しました':r.name+' 開通');
  if(r&&autoName(r.name)){const i=el('input',k,{id:'oname',maxLength:30,placeholder:'路線に名前をつける',ariaLabel:'路線名'});i.onchange=()=>{const v=i.value.trim(),q=S.roads.find(q=>q.g===c.g);if(v&&q){push();for(const w of groupOf(q))w.name=v;build()}}}
  const G=PR.map((p,i)=>({p,d:A.t[i]-B1.t[i],b:A.t[i],a:B1.t[i]})).filter(q=>q.d>.08&&!C[q.p.i].k&&!C[q.p.j].k).map(q=>({...q,v:q.d*Math.sqrt(q.p.W)*((q.p.i<FIRST)+(q.p.j<FIRST)+.5)})).sort((x,y)=>y.v-x.v),used={},top=[];for(const q of G){const{i,j}=q.p;if((used[i]||0)>1||(used[j]||0)>1)continue;used[i]=(used[i]||0)+1;used[j]=(used[j]||0)+1;top.push(q);if(top.length>2)break}
  for(const q of top){const d=el('div',k,{className:'big'});el('b',d,{textContent:C[q.p.i].n+' 〜 '+C[q.p.j].n});el('strong',d,{textContent:hm((Math.round(q.b*60)-Math.round(q.a*60))/60)+'短縮'});el('span',d,{textContent:hm(q.b)+' → '+hm(q.a)})}
@@ -571,13 +641,13 @@ function dragEnd(){const d=drag,to=dropOn(...w2s(d.x+d.dx,d.y+d.dy));if(to){d.dx
 const dragCancel=()=>{if(!drag)return;S=JSON.parse(drag.bk);drag=null;noCharge=true;build();noCharge=false};
 function mergeTap(x,y){const base=S.roads.find(r=>r.id===sel.road),e=edgeAt(x,y,24);if(!base){sel=null;card();tip();return}if(!e)return;const r=S.roads.find(r=>r.id===e.e.road.id);
  if(r.id===base.id){notice('これは元の区間です。まとめたい別の道路をタップしてください');return}
- push();let msg;if(r.g===base.g){r.g=S.seq++;r.no=null;r.name=newName();msg='路線から外しました'}
- else{const take=autoName(base.name)&&!autoName(r.name),nm=take?r.name:base.name,no=take?r.no:base.no,g=base.g;for(const q of [...groupOf(r),...groupOf(base)]){q.g=g;q.name=nm;q.no=no}msg='「'+nm+'」にまとめました。続けてタップできます'}
+ push();let msg;if(r.g===base.g){r.g=S.seq++;r.no=null;r.name=newName(r.ty);msg='路線から外しました'}
+ else{const take=autoName(base.name)&&!autoName(r.name),nm=take?r.name:base.name,no=take?r.no:base.no,g=base.g;for(const q of [...groupOf(r),...groupOf(base)]){q.g=g;q.name=nm;q.no=no;q.ty=base.ty;q.tf=base.tf}msg='「'+nm+'」にまとめました。続けてタップできます'}
  build();card();notice(msg)}
 function pick(x,y){if(sel&&sel.edit){sel.node=null;card();return}if(sel&&sel.merge){mergeTap(x,y);return}sel=null;const near=(o,r)=>{const[a,b]=w2s(o.x,o.y);return Math.hypot(a-x,b-y)<r},J=Object.values(jn).find(j=>near(j,Math.max(20,lod()?j.R*z*.7:0))),X=xs.find(o=>near(o,20));if(J){sel={jct:J.id};card();return}if(X&&z>2.5){sel={x:X.x,y:X.y};card();return}const c=C.find(c=>{const[a,b]=w2s(c.x,c.y);return Math.hypot(a-x,b-y)<20&&shown(c)});const Q=Object.values(sas).find(j=>near(j,Math.max(20,lod()?j.R*z*.5:0)));if(Q){sel={sa:Q.id};card();return}const I=Object.keys(S.ic).find(k=>near(pos(k),Math.max(20,lod()?70:0)));if(c)sel={city:c.i};else if(I&&!jn[I])sel={ic:I};else{const e=edgeAt(x,y,18);if(e)sel={road:e.e.road.id,p:{x:e.x,y:e.y}}}card();if(sel&&sel.p){const sy=w2s(sel.p.x,sel.p.y)[1];if(sy>$('dock').getBoundingClientRect().top-40){if(follow)setFollow(false);fly={x:cx,y:cy+(sy-clearY())/z,z}}}}
 const lenOf=r=>{let L=0;for(let j=1;j<r.n.length;j++)L+=emap[kk(r.n[j-1],r.n[j])]?.len||0;return L};
 const hm=h=>{const m=Math.round(h*60);return(m>=60?Math.floor(m/60)+'時間':'')+(m%60?m%60+'分':m<60?'0分':'')};
-const shut=()=>{$('more').hidden=$('bizp').hidden=$('openc').hidden=true;$('menu').setAttribute('aria-expanded',false);$('mMoney').setAttribute('aria-expanded',false)};
+const shut=()=>{$('more').hidden=$('bizp').hidden=$('openc').hidden=$('rlist').hidden=true;listG=null;$('mList').setAttribute('aria-expanded',false);$('menu').setAttribute('aria-expanded',false);$('mMoney').setAttribute('aria-expanded',false)};
 function card(){const k=$('card');k.hidden=!sel;if(!sel)return;k.textContent='';shut();
  const el=(t,p,o={})=>p.appendChild(Object.assign(document.createElement(t),o)),top=el('div',k,{className:'top'}),ul=el('ul',k),row=(a,b)=>{const li=el('li',ul);el('span',li,{textContent:a});el('span',li,{textContent:b})};
  const icBtn=c=>{const t=trueK(c.y);let b=null,m=10;for(const e of edges)if(c.is===isle(...e.pts[e.pts.length>>1])||e.len<40)for(let i=1;i<e.pts.length;i++){const d=segD(c.x,c.y,e.pts[i-1],e.pts[i])*t;if(d<m){m=d;b={e,p:e.pts[i-1],q:e.pts[i]}}}if(!b||adj[c.nid])return;
@@ -585,14 +655,15 @@ function card(){const k=$('card');k.hidden=!sel;if(!sel)return;k.textContent='';
  const rows=(nid,max=4)=>{const own=acc.findIndex(o=>o.nid===nid),z=nid[0]==='c'?+nid.slice(1):-1,at=z<0?own:ZA[z];
   if(at<0){row('30km以内に乗れるICがありません','');return}
   if(own<0)row('最寄りは '+acc[at].n+' IC','下道で'+hm(ZT[z]));
-  else{const u=C.filter((c,i)=>ZA[i]===own&&i!==z).sort((a,b)=>b.p-a.p);if(u.length)row('ここから乗る所：'+u.slice(0,4).map(c=>c.n).join('、')+(u.length>4?' ほか'+(u.length-4):''),'')}
-  const{d,from}=dijkstra(acc[at].nid),go=k=>{let u=k,len=0;while(u!==acc[at].nid){const[p,e]=from[u];len+=e.len;u=p}return len};
+  else{const u=C.map((c,i)=>({c,i,q:ZL[i].find(q=>q.k===own)})).filter(o=>o.q&&o.i!==z).sort((a,b)=>b.c.p*b.q.s-a.c.p*a.q.s);if(u.length)row('ここから乗る所：'+u.slice(0,4).map(o=>o.c.n+(o.q.s<.95?'の'+Math.max(1,Math.round(o.q.s*100))+'%':'')).join('、')+(u.length>4?' ほか'+(u.length-4):''),'')}
+  if(z>=0&&ZL[z].length>1)row('この町の乗り口：'+ZL[z].slice(0,4).map(q=>acc[q.k].n+' '+Math.round(q.s*100)+'%').join('、')+(ZL[z].length>4?' ほか'+(ZL[z].length-4):''),'');
+  const{d,from}=dijkstra(acc[at].nid),go=k=>{const w=tally();let u=k;while(u!==acc[at].nid){const[p,e]=from[u];tadd(w,e);u=p}w.y=fareOf(w);w.t+=endT(acc[at].nid)+endT(k);return w};
   if(z>=0){const L=PR.filter(p=>(p.i===z||p.j===z)&&p.s>0).sort((a,b)=>b.W*b.s-a.W*a.s).slice(0,max);if(!L.length){row('まだどこにもつながっていません','');return}
-   for(const p of L){const o=p.i===z?p.j:p.i,k=acc[ZA[o]].nid,len=go(k),tl=fare(len),pc=Math.round(p.s*100),li=el('li',ul,{className:'od'}),A=el('div',li),B=el('div',li);
-    el('b',A,{textContent:C[o].n+'まで '+Math.round(len+(ZT[z]+ZT[o])*LOCAL)+' km'});el('b',A,{textContent:'高速を選ぶ人 '+pc+'%'});
-    el('span',B,{textContent:'高速 '+hm(d[k]/SP+ACC+ZT[z]+ZT[o])+(tl?'・'+tl.toLocaleString()+'円':'・無料')});el('span',B,{textContent:(p.sea?'船など ':'下道 ')+hm(p.tl)});el('span',el('i',li)).style.width=pc+'%'}}
+   for(const p of L){const o=p.i===z?p.j:p.i,oa=ZL[o].find(q=>q.k!==at);if(!oa)continue;const k=acc[oa.k].nid,w=go(k),len=w.len,tl=w.y,pc=Math.round(p.s*100),li=el('li',ul,{className:'od'}),A=el('div',li),B=el('div',li);
+    el('b',A,{textContent:C[o].n+'まで '+Math.round(len+(ZT[z]+oa.t)*LOCAL/1.3)+' km'});el('b',A,{textContent:'高速を選ぶ人 '+pc+'%'});
+    el('span',B,{textContent:'高速 '+hm(Math.min(p.th,w.t+ZT[z]+oa.t))+(tl?'・'+tl.toLocaleString()+'円':'・無料')});el('span',B,{textContent:(p.sea?'船など ':'下道 ')+hm(p.tl)});el('span',el('i',li)).style.width=pc+'%'}}
   else{const m=new Map;for(const r of routes)if(r.a.nid===nid||r.b.nid===nid){const o=r.a.nid===nid?r.b:r.a;m.set(o,(m.get(o)||0)+r.w)}const L=[...m].sort((a,b)=>b[1]-a[1]),sum=L.reduce((s,q)=>s+q[1],0);row('利用 約'+Math.round(sum*100).toLocaleString()+'台/日','');
-   for(const[o]of L.slice(0,3)){const len=go(o.nid);row(o.n+'まで '+Math.round(len)+' km',hm(d[o.nid]/SP)+'・'+(fare(len)?fare(len).toLocaleString()+'円':'無料'))}}};
+   for(const[o]of L.slice(0,3)){const w=go(o.nid);row(o.n+'まで '+Math.round(w.len)+' km',hm(w.t)+'・'+(w.y?w.y.toLocaleString()+'円':'無料'))}}};
  if(sel.jct){const id=sel.jct,J=jn[id];if(!J){sel=null;k.hidden=true;return}
   if(J.city)el('h2',top,{textContent:jname(id)});else{const i=el('input',top,{id:'jname',value:jname(id),maxLength:30,ariaLabel:'JCTの名前'});i.onchange=()=>{const v=i.value.trim();if(v&&jn[id]){push();S.jct[id]={...S.jct[id],name:v};build()}}}
   const ty=el('div',k,{className:'types'});k.insertBefore(ty,ul);
@@ -602,7 +673,7 @@ function card(){const k=$('card');k.hidden=!sel;if(!sel)return;k.textContent='';
   if(!lod())el('button',top,{textContent:'近くで見る'}).onclick=()=>{flyTo(jn[id])}}
  else if(sel.x!==undefined){el('h2',top,{textContent:'立体交差'});row('2本の道はつながっていません','');const o=sel;
   el('button',top,{id:'mkj',textContent:'JCTにする'}).onclick=()=>{const X=xs.find(q=>Math.hypot(q.x-o.x,q.y-o.y)<.05);if(!X)return;push();const id=addNode(X.x,X.y);split(X.a,id);split(X.b,id);build();sel=jn[id]?{jct:id}:null;card();if(jn[id])flyTo(jn[id])}}
- else if(sel.city!==undefined){const c=C[sel.city];el('h2',top,{textContent:c.n+(adj[c.nid]?' IC':'')});
+ else if(sel.city!==undefined){const c=C[sel.city];el('h2',top,{textContent:c.n+(adj[c.nid]?(isU(c.nid)?' 出入口':' IC'):'')});
   rows(c.nid);icBtn(c)}
  else if(sel.ic){const id=sel.ic;if(!S.ic[id]){sel=null;k.hidden=true;return}
   const i=el('input',top,{id:'icname',value:S.ic[id].name,maxLength:20,ariaLabel:'ICの名前'});i.onchange=()=>{const v=i.value.trim();if(v&&S.ic[id]){push();S.ic[id].name=v;build()}};
@@ -622,11 +693,11 @@ function card(){const k=$('card');k.hidden=!sel;if(!sel)return;k.textContent='';
   el('button',top,{id:'mdone',textContent:'完了'}).onclick=()=>{sel={road:r.id};card();tip()};return}
  else{const r=S.roads.find(r=>r.id===sel.road);if(!r){k.hidden=true;return}const G=groupOf(r);
   const i=el('input',top,{id:'rname',value:r.name,maxLength:30,ariaLabel:'路線名'});i.onchange=()=>{const q=S.roads.find(q=>q.id===r.id);if(q){const v=i.value.trim();if(v&&v!==q.name){push();for(const w of groupOf(q))w.name=v;build()}}};
-  const ni=el('input',top,{id:'rno',value:r.no,maxLength:4,ariaLabel:'路線番号'});top.insertBefore(ni,i);ni.onchange=()=>{const v=ni.value.normalize('NFKC').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4),q=S.roads.find(q=>q.id===r.id);if(v&&q&&v!==q.no){push();for(const w of groupOf(q))w.no=v;build()}card()};
+  const ni=el('input',top,{id:'rno',value:r.no,maxLength:4,ariaLabel:'路線番号'});top.insertBefore(ni,i);ni.style.setProperty('--sg',sgn(r.ty==='u'));ni.onchange=()=>{const v=ni.value.normalize('NFKC').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4),q=S.roads.find(q=>q.id===r.id);if(v&&q&&v!==q.no){push();for(const w of groupOf(q))w.no=v;build()}card()};
   const at0=sel.p,seg=(cls,items,cur,fn)=>{if(!items.length)return;const d=el('div',k,{className:'types',ariaLabel:cls});k.insertBefore(d,ul);d.setAttribute('role','group');for(const[v,t]of items){const b=el('button',d,{textContent:t});if(fn){b.setAttribute('aria-pressed',v===cur);b.onclick=()=>{push();fn(S.roads.find(q=>q.id===r.id),v);build();card()}}else b.onclick=v}};
   seg('高さ',[['a','おまかせ'],[-1,'地下'],[0,'地上'],[1,'高架']],lvOf(r),(q,v)=>q.lv=v);seg('車線',LN.map(n=>[n,n+'車線']),lnOf(r),(q,v)=>q.ln=v);
   seg('編集',[...(at0?[[()=>addIC(r.id,at0),'ここにIC'],[()=>addSA(r.id,at0),'ここにSA・PA'],[()=>cutRoad(r.id,at0),'ここで区切る']]:[])]);
-  seg('形',[[()=>{sel={road:r.id,edit:true};card();tip();if(at0&&fly===null&&z<2)fly={x:at0.x,y:at0.y,z:3}},'形を直す'],[()=>twin(r.id),'並べて引く']]);seg('路線',[[()=>{sel={road:r.id,merge:true};card();tip();showGroup(r)},'路線をまとめる'],...(G.length>1?[[()=>{push();const q=S.roads.find(q=>q.id===r.id);q.g=S.seq++;q.no=null;q.name=newName();build();card();notice('この区間を別の路線にしました。名前をつけられます')},'別路線にする']]:[])]);
+  seg('形',[[()=>{sel={road:r.id,edit:true};card();tip();if(at0&&fly===null&&z<2)fly={x:at0.x,y:at0.y,z:3}},'形を直す'],[()=>twin(r.id),'並べて引く']]);seg('路線',[[()=>{sel={road:r.id,merge:true};card();tip();showGroup(r)},'路線をまとめる'],[()=>openList(r.g),'料金・種類'],...(G.length>1?[[()=>{push();const q=S.roads.find(q=>q.id===r.id);q.g=S.seq++;q.no=null;q.name=newName(q.ty);build();card();notice('この区間を別の路線にしました。名前をつけられます')},'別路線にする']]:[])]);
   el('button',top,{id:'del',textContent:G.length>1?'区間撤去':'撤去'}).onclick=()=>{push();S.roads=S.roads.filter(q=>q.id!==r.id);sel=null;build();card()};
   let L=0,b=0,t=0;for(let j=1;j<r.n.length;j++){const A=r.n[j-1],B=r.n[j],e=emap[A<B?A+'_'+B:B+'_'+A];if(!e)continue;L+=e.len;e.kinds.forEach((q,n)=>{const d=e.pts[n+1][2]-e.pts[n][2];if(q===1)b+=d;if(q===2)t+=d})}
   const near=[];for(const e of edges)if(e.road.id===r.id&&!e.geo)for(const c of C)if(!adj['c'+c.i]&&!minor(c)&&!near.some(q=>q.c===c)){let d=3.5,s=0;for(let j=1;j<e.pts.length;j++){const q=segD(c.x,c.y,e.pts[j-1],e.pts[j]);if(q<d){d=q;s=e.pts[j][2]}}if(d<3.5)near.push({c,e,s})}
@@ -636,7 +707,7 @@ function card(){const k=$('card');k.hidden=!sel;if(!sel)return;k.textContent='';
   if(r.wip)row('工事中です。「開通する」を押すと車が走ります','');else if(fs.length){const mx=fs.reduce((a,b)=>b.f/b.cap>a.f/a.cap?b:a),x=mx.f/mx.cap;row('最も混む所 約'+(mx.f/100).toFixed(1)+'万台/日',x>1.7?'大渋滞':x>1.05?'渋滞':x>.6?'やや多い':'余裕あり')}
   row((G.length>1?'この区間 ':'長さ ')+(L<10?L.toFixed(1):L.toFixed(0))+' km','橋 '+b.toFixed(0)+' km、トンネル '+t.toFixed(0)+' km')}
  el('button',top,{textContent:'閉じる'}).onclick=()=>{sel=null;card();tip()}}
-function tip(){const d=mode==='draw';$('pen').hidden=!d;$('done').hidden=!tapEnd;$('tipt').textContent=sel&&sel.edit?'丸い点か、線の途中をつまんで動かします。拡大するほど細かく直せます':sel&&sel.merge?'同じ路線にまとめる道路をタップ。もう一度タップすると外れます':d?(tapEnd?'次の地点をタップ。都市や道路の近くは自動でつながります':'なぞって引くか、2点を順にタップ。地図は2本指か右ドラッグで動かせます'):follow&&fol?`追跡中：${fol.from.n}から${fol.to.n}へ`:showLocal?'紫の線は、まだ下道を使っている流れ。太いほど台数が多く、高速を引くと細くなります':wips().length?'「開通する」を押すと、車が走り出します':edges.length?'都市や道路をタップすると詳細が出ます':'「引く」を押して、都市と都市をつないでみましょう'}
+function tip(){const d=mode==='draw';$('pen').hidden=!d;$('done').hidden=!tapEnd;$('tipt').textContent=sel&&sel.edit?'丸い点か、線の途中をつまんで動かします。拡大するほど細かく直せます':sel&&sel.merge?'同じ路線にまとめる道路をタップ。もう一度タップすると外れます':d?(tapEnd?'次の地点をタップ。都市や道路の近くは自動でつながります':'なぞって引くか、2点を順にタップ。地図は2本指か右ドラッグで動かせます'):follow&&fol?`追跡中：${fol.from.n}から${fol.to.n}へ`:showNear?'人が住む範囲です。青緑はICまで10分以内、黄は20分以内、赤はそれより遠い所':showLocal?'紫の線は、まだ下道を使っている流れ。太いほど台数が多く、高速を引くと細くなります':wips().length?'「開通する」を押すと、車が走り出します':edges.length?'都市や道路をタップすると詳細が出ます':'「引く」を押して、都市と都市をつないでみましょう'}
 const setMode=m=>{mode=m;tapEnd=null;$('mView').setAttribute('aria-pressed',m==='view');$('mDraw').setAttribute('aria-pressed',m==='draw');cv.style.cursor=m==='draw'?'crosshair':'grab';if(m==='draw'){setFollow(false);sel=null;card();shut()}if(biz)hud();tip()};
 const flyTo=J=>{setFollow(false);const fz=Math.max(200,Math.min(800,Math.min(W-30,H-330)/(2.3*Math.max(J.R,.12))));fly={x:J.x,y:J.y+(H/2-clearY())/fz,z:fz}};
 // 下の操作パネルに隠れない範囲の中央
@@ -644,15 +715,18 @@ const clearY=()=>(100+$('dock').getBoundingClientRect().top)/2;
 const setFollow=v=>{fly=null;follow=v;fol=null;$('follow').setAttribute('aria-pressed',v);if(v)z=Math.max(z,260);tip()};
 const setNight=v=>{night=v;document.documentElement.classList.toggle('night',v);$('time').textContent=v?'昼にする':'夜にする';mapStyle()};
 $('mView').onclick=()=>setMode('view');$('mDraw').onclick=()=>setMode('draw');$('done').onclick=()=>{tapEnd=null;tapRoad=null;tip()};
-const doUndo=()=>{if(!undo.length||cer)return;$('openc').hidden=true;const back=paid[undo.length-1]||0;S=JSON.parse(undo.pop());paid.length=undo.length;tapEnd=null;sel=sel&&sel.edit&&S.roads.some(r=>r.id===sel.road)?{road:sel.road,edit:true}:null;noCharge=true;build();noCharge=false;card();if(biz){B.cash+=back;B.v=value();hud();save();if(back>=1)toast('工事を取り消し、'+fmt(back)+'億円が戻りました')}tip()};$('undo').onclick=doUndo;
+const doUndo=()=>{if(!undo.length||cer)return;$('openc').hidden=true;const back=paid[undo.length-1]||0;S=JSON.parse(undo.pop());paid.length=undo.length;if(!$('rlist').hidden)setTimeout(listPanel);tapEnd=null;sel=sel&&sel.edit&&S.roads.some(r=>r.id===sel.road)?{road:sel.road,edit:true}:null;noCharge=true;build();noCharge=false;card();if(biz){B.cash+=back;B.v=value();hud();save();if(back>=1)toast('工事を取り消し、'+fmt(back)+'億円が戻りました')}tip()};$('undo').onclick=doUndo;
 $('menu').onclick=()=>{const o=$('more').hidden;shut();if(o){sel=null;card();tip();$('more').hidden=false;$('menu').setAttribute('aria-expanded',true)}};
 $('mMoney').onclick=()=>{const o=$('bizp').hidden;shut();if(o){sel=null;card();tip();$('bizp').hidden=false;$('mMoney').setAttribute('aria-expanded',true);bizPanel()}};
 $('mFree').onclick=()=>{if(biz){setBiz(false);home();shut();toast('自由に引くモードです。経営の続きは保存されています')}};
 $('mBiz').onclick=()=>{if(!biz){setBiz(true);home();shut();toast(S.roads.length?'経営を再開します':'資金3,000億円で経営を始めます。まず2つの都市をつなぎましょう')}};
-penUI();$('plv').onclick=()=>{const o=['a',-1,0,1];pen.lv=o[(o.indexOf(pen.lv)+1)%4];penUI()};$('pln').onclick=()=>{pen.ln=LN[(LN.indexOf(pen.ln)+1)%3];penUI()};
-const tollUI=()=>{$('toll').textContent='料金：'+(TOLL.find(t=>t[1]===(S.toll??1))||TOLL[0])[0]};
+penUI();$('pty').onclick=()=>{pen.ty=pen.ty==='u'?undefined:'u';penUI()};$('plv').onclick=()=>{const o=['a',-1,0,1];pen.lv=o[(o.indexOf(pen.lv)+1)%4];penUI()};$('pln').onclick=()=>{pen.ln=LN[(LN.indexOf(pen.ln)+1)%3];penUI()};
+const tollUI=()=>{$('toll').textContent='共通料金：'+(TOLL.find(t=>t[1]===(S.toll??1))||TOLL[0])[0]};
 $('toll').onclick=()=>{push();const i=TOLL.findIndex(t=>t[1]===(S.toll??1));S.toll=TOLL[(i+1)%TOLL.length][1];cars=[];build();prefill()};
 $('local').onclick=()=>{showLocal=!showLocal;$('local').setAttribute('aria-pressed',showLocal);shut();tip()};
+$('near').onclick=()=>{showNear=!showNear;$('near').setAttribute('aria-pressed',showNear);shut();if(showNear&&z<3){const o=C.reduce((a,b)=>Math.hypot(b.x-cx,b.y-cy)-b.r*4<Math.hypot(a.x-cx,a.y-cy)-a.r*4?b:a);fly={x:o.x,y:o.y,z:6}}tip()};
+const AM=[['ふつう',1],['多め',1.6],['少なめ',.45]],amtUI=()=>{$('amt').textContent='車の量：'+(AM.find(a=>a[1]===amount)||AM[0])[0]};amtUI();
+$('amt').onclick=()=>{amount=AM[(AM.findIndex(a=>a[1]===amount)+1)%3][1];try{localStorage.setItem('kosoku-cars',amount)}catch{}amtUI();cars=[];populate(true)};
 $('time').onclick=()=>setNight(!night);
 $('speed').onclick=()=>{speed=speed===1?2.5:speed===2.5?.4:1;$('speed').textContent='速さ：'+({1:'ふつう','2.5':'はやい','0.4':'ゆっくり'})[speed]};
 $('follow').onclick=()=>{if(!follow){setMode('view');shut()}setFollow(!follow)};
@@ -677,7 +751,7 @@ const STYLE={day:'https://tiles.openfreemap.org/styles/liberty',night:'https://t
 let map=null,mapOK=false,cam='',water=[],places=[],styleNow='';
 const camera=()=>({center:unproj(cx,cy),zoom:Math.log2(z*2*Math.PI*KM/512)});
 const notice=t=>{$('tipt').textContent=t};
-let quiet=true;try{quiet=localStorage.getItem('kosoku-quiet')!=='0'}catch{}
+let quiet=false;try{quiet=localStorage.getItem('kosoku-quiet')==='1'}catch{}
 // 背景を淡くして、自分の高速を主役にする
 function calm(L){if(!quiet)return;const P=(l,k,v)=>{try{map.setPaintProperty(l.id,k,v)}catch{}},hide=l=>{try{map.setLayoutProperty(l.id,'visibility','none')}catch{}};
  for(const l of L){const q=l['source-layer']||'',id=l.id;
@@ -724,16 +798,16 @@ const shade=(e,a,b,w)=>{g.save();g.translate(.007,.012);span(e,a,b);stk('#0003',
 const paveBase=(e,a,b,k,w,A)=>{if(k===1||k===4){shade(e,Math.min(b,a+.016),Math.max(a,b-.016),w);span(e,a,b);if(k===1)stk(A.co,w+.03,[.01,.05]);stk(A.co,w+.011)}else{span(e,a,b);stk(A.co,w+.005)}};
 const pave=(e,a,b,w,A)=>{if(e.wip){span(e,a,b);stk(night?'#5d5140':'#d8c7a6',w);stk('#e07a14',w*.94,[.05,.04]);stk(night?'#5d5140':'#d8c7a6',w*.8);stk(night?'#7a6a52':'#c7b28c',w*.3,[.09,.07]);return}const l=Math.max(1/z,w*.012),n=e.ln/2,J=jam(e);span(e,a,b);stk(A.as,w);if(J){g.globalAlpha=.42;stk(J,w);g.globalAlpha=1}
  const mix=(o,c,d)=>{stk(c,o+l,d);stk(A.as,o-l);if(J){g.globalAlpha=.42;stk(J,o-l);g.globalAlpha=1}};mix(w*.92,A.ln);for(let i=n-1;i>0;i--)mix(w*.92*i/n,A.ln,[.024,.03]);
- if(n>1){stk(A.md,w*.055)}else stk('#ffc21f',l*1.3,[.03,.02])};
+ if(n>1){stk(e.u?(night?'#3f6ea6':'#86b2e6'):A.md,w*.055)}else stk('#ffc21f',l*1.3,[.03,.02])};
 const ramp=(m,p,A)=>{const w=W0*RAMP,l=Math.max(1/z,.0007);g.lineCap='butt';if(m.over){g.save();g.translate(.007,.012);span(m,m.len*.2,m.len*.8);stk('#0004',w+.007);g.restore()}
  span(m,m.len*(m.over?.13:0),m.len*(m.over?.87:1));stk(A.co,w+(m.over?.007:.004));span(m,m.len*(m.over?.04:0),m.len*(m.over?.96:1));stk(A.as,w);stk(A.ln,w*.84);stk(A.as,w*.84-2*l);g.lineCap='round'};
-const hi=r=>!sel||!sel.road?null:r.id===sel.road||(sel.merge&&r.g===selG)?'#ffb400':r.g===selG?'#ffdf85':null;let selG=null;
+const hi=r=>listG!==null&&r.g===listG?'#ffb400':!sel||!sel.road?null:r.id===sel.road||(sel.merge&&r.g===selG)?'#ffb400':r.g===selG?'#ffdf85':null;let selG=null,listG=null;
 // 路線番号の標識を、道に沿って間隔をあけて置く
 function shields(boxes,VE,rw,L){if(z<.42)return;const put=new Map,fs=z<1.2?11:13,h=fs+7;g.font=`700 ${fs}px ${SIGN}`;
  for(const e of VE){if(e.wip)continue;const n=Math.max(1,Math.round(e.len*z/230)),G=e.road.g;if(!put.has(G))put.set(G,[]);const P=put.get(G);for(let i=0;i<n;i++){const q=at(e,e.len*(i+.5)/n);let[x,y]=w2s(q[0],q[1]);if(x<20||x>W-20||y<100||y>H-110)continue;
    if(L){const l=Math.hypot(q[2],q[3])||1,o=rw*WF[e.ln]*.5+20;x+=q[3]/l*o;y-=q[2]/l*o}
    if(P.some(p=>Math.hypot(p[0]-x,p[1]-y)<170))continue;const t=e.road.no,w=Math.max(h+4,g.measureText(t).width+12),bx=x-w/2,by=y-h/2;if(boxes.some(b=>bx<b[0]+b[2]+4&&bx+w+4>b[0]&&by<b[1]+b[3]+4&&by+h+4>b[1]))continue;
-   P.push([x,y]);boxes.push([bx,by,w,h]);const rr=(d,r,c)=>{g.fillStyle=c;g.beginPath();g.roundRect?g.roundRect(bx-d,by-d,w+2*d,h+2*d,r):g.rect(bx-d,by-d,w+2*d,h+2*d);g.fill()};rr(1.5,6.5,'#005a4a');rr(0,5,'#fff');rr(-1.6,3.6,'#007a64');g.fillStyle='#fff';g.fillText(t,x-g.measureText(t).width/2,y+1)}}}
+   P.push([x,y]);boxes.push([bx,by,w,h]);const rr=(d,r,c)=>{g.fillStyle=c;g.beginPath();g.roundRect?g.roundRect(bx-d,by-d,w+2*d,h+2*d,r):g.rect(bx-d,by-d,w+2*d,h+2*d);g.fill()};rr(1.5,6.5,COL[e.u?'u':'h'][2]);rr(0,5,'#fff');rr(-1.6,3.6,sgn(e.u));g.fillStyle='#fff';g.fillText(t,x-g.measureText(t).width/2,y+1)}}}
 // SA・PAの敷地：駐車場、建物、木、給油所
 const drawLot=(j,o,A)=>{const S1=S.sa[j.id];if(!S1)return;const w=o.hl,t=o.h-.012,b=o.h+.135*j.sc,box=(x,y,w,h,c,r=0)=>{g.fillStyle=c;g.beginPath();g.roundRect&&r?g.roundRect(x,y,w,h,r):g.rect(x,y,w,h);g.fill()};
  g.save();g.translate(...o.o);g.rotate(Math.atan2(o.d[1],o.d[0]));
@@ -761,10 +835,11 @@ function draw(){
  const LO=L,A=ASP(),under=new Map,hide=(e,s,h)=>{under.has(e)||under.set(e,[]);under.get(e).push([s,h])},[vx,vy]=s2w(-40,-40),[ux,uy]=s2w(W+40,H+40),VE=edges.filter(e=>e.bb[0]<ux&&e.bb[2]>vx&&e.bb[1]<uy&&e.bb[3]>vy).sort((a,b)=>(a.lv==='a'?0:a.lv)-(b.lv==='a'?0:b.lv));
  const vic=L?Object.values(icn).filter(j=>{const[a,b]=w2s(j.x,j.y),r=j.R*z*1.2;return a>-r&&b>-r&&a<W+r&&b<H+r}):[];
  const each=(f,tun)=>{for(const e of VE)for(const[k,a,b]of runs(e)){if((k===2)!==tun)continue;const s=Math.max(a,L?e.t0:0),t=Math.min(b,e.len-(L?e.t1:0));if(t>s)f(e,s,t,k,wv*WF[e.ln],s,t)}};
+ if(showNear)for(const c of C){if(c.k||c.x+c.r<vx||c.x-c.r>ux||c.y+c.r<vy||c.y-c.r>uy||(z<1.5&&c.p<20))continue;const q=c.pts.length>1?c.r*.3:Math.max(1,c.r);for(const[x,y,t]of c.pts){g.globalAlpha=.36;g.fillStyle=t<0||t>.334?'#e5371f':t>.167?'#f2b632':'#12a594';g.beginPath();g.arc(x,y,q,0,7);g.fill()}g.globalAlpha=1}
  if(showLocal&&!L){let n=0;g.lineCap='round';for(const f of flows){if(n>=45)break;const{a,b}=f;if(!shown(a)||!shown(b))continue;const[ax,ay]=w2s(a.x,a.y),[bx,by]=w2s(b.x,b.y),dd=Math.hypot(ax-bx,ay-by);if(dd<26||Math.max(ax,bx)<0||Math.max(ay,by)<0||Math.min(ax,bx)>W||Math.min(ay,by)>H)continue;n++;
   const mx=(a.x+b.x)/2-(b.y-a.y)*.12,my=(a.y+b.y)/2+(b.x-a.x)*.12;g.beginPath();g.moveTo(a.x,a.y);g.quadraticCurveTo(mx,my,b.x,b.y);g.globalAlpha=.62;stk(night?'#c3a2f2':'#7d53b8',Math.max(1.2,Math.min(13,Math.sqrt(f.v)*.75))/z);g.globalAlpha=1}}
  // トンネル：半透明の点線と坑口
- g.lineCap='butt';each((e,a,b,k,w)=>{const s=hi(e.road)||(e.wip?'#e07a14':null);span(e,a,b);g.globalAlpha=.4;stk(s||jam(e)||(L?A.as:p.road),w);g.globalAlpha=.9;stk(s||(L?A.as:p.road),Math.max(1.4/z,w*.16),L?[.05,.035]:[6/z,5/z]);g.globalAlpha=1;
+ g.lineCap='butt';each((e,a,b,k,w)=>{const s=hi(e.road)||(e.wip?'#e07a14':null);span(e,a,b);g.globalAlpha=.4;stk(s||jam(e)||(L?A.as:roadC(e)),w);g.globalAlpha=.9;stk(s||(L?A.as:roadC(e)),Math.max(1.4/z,w*.16),L?[.05,.035]:[6/z,5/z]);g.globalAlpha=1;
   if(rw>7)for(const s of[a,b]){if(s<.01||s>e.len-.01)continue;const[x,y,dx,dy]=at(e,s),l=Math.hypot(dx,dy)||1,h=w*.68/l;g.beginPath();g.moveTo(x-dy*h,y+dx*h);g.lineTo(x+dy*h,y-dx*h);stk(night?'#93a29b':'#3a4541',Math.max(3/z,.012))}},true);
  const vsa=L?Object.values(sas).filter(j=>{const[a,b]=w2s(j.x,j.y),r=j.R*z*1.2;return a>-r&&b>-r&&a<W+r&&b<H+r}):[];
  if(vsa.length){for(const j of vsa)for(const o of j.lots)o.occ=new Set;for(const c of cars)if(c.wait>0){const q=onRamp(c);q&&q[0].lot?.occ?.add(c.slot)}}
@@ -777,29 +852,31 @@ function draw(){
   // ICの一般道
   for(const i of vic){const h=i.h+.1,cr={pts:[[i.x-i.n[0]*h,i.y-i.n[1]*h,0],[i.x+i.n[0]*h,i.y+i.n[1]*h,2*h]],len:2*h};g.lineCap='butt';shade(cr,.08,2*h-.08,.026);span(cr,0,2*h);stk(A.co,.036);stk(A.lo,.028);stk('#e0a526',Math.max(1/z,.0014),[.012,.01]);for(const[e,s]of i.keys)hide(e,s,.02)}}
  else{g.lineCap='round';for(const lv of[-1,0,1]){const f=e=>(e.lv==='a'?0:e.lv)===lv;each((e,a,b,k,w)=>{if(!f(e))return;const up=(k===1||k===4)&&rw>5;if(up){g.save();g.translate(1.5/z,2.5/z);span(e,a,b);stk('#0004',w+3/z);g.restore()}span(e,a,b);if(k===1){g.lineCap='butt';stk(night?'#cfe':'#10425a',w+7/z,[1.6/z,9/z]);g.lineCap='round'}stk(up?(night?'#9fb3a9':'#fff'):p.case,w+(up?4:3)/z)},false);
-   each((e,a,b,k,w)=>{if(!f(e))return;span(e,a,b);if(e.wip){g.lineCap='butt';stk(hi(e.road)?'#ffdf85':night?'#4b4234':'#fff3df',w);stk('#e07a14',w*.78,[Math.max(7,rw)/z,Math.max(5,rw*.7)/z]);g.lineCap='round';return}stk(hi(e.road)||jam(e)||p.road,w);if(rw>7){g.globalAlpha=.75;stk(p.line,Math.max(1,rw*.06)/z);if(e.ln===6){g.globalAlpha=.35;stk(p.line,Math.max(.7,rw*.03)/z)}g.globalAlpha=1}},false)}}
+   each((e,a,b,k,w)=>{if(!f(e))return;span(e,a,b);if(e.wip){g.lineCap='butt';stk(hi(e.road)?'#ffdf85':night?'#4b4234':'#fff3df',w);stk('#e07a14',w*.78,[Math.max(7,rw)/z,Math.max(5,rw*.7)/z]);g.lineCap='round';return}stk(hi(e.road)||jam(e)||roadC(e),w);if(rw>7){g.globalAlpha=.75;stk(p.line,Math.max(1,rw*.06)/z);if(e.ln===6){g.globalAlpha=.35;stk(p.line,Math.max(.7,rw*.03)/z)}g.globalAlpha=1}},false)}}
  g.lineCap='round';
  // 車
- g.setTransform(d,0,0,d,0,0);const cl=Math.max(3.4,Math.min(L?Math.max(9,z*.03):15,2.6+z*1.1)),cw=Math.max(2,cl*.42);
- for(const c of cars){if(c.wait>0&&!LO)continue;const[x,y,dx,dy,k,fd]=carXY(c),[sx,sy]=w2s(x,y);if(sx<-20||sy<-20||sx>W+20||sy>H+20)continue;const[ce,cd]=c.path[c.i];if(LO&&k!==3){const s=cd>0?c.s:ce.len-c.s;if(under.get(ce)?.some(([a,h])=>Math.abs(s-a)<h))continue}const l=Math.hypot(dx,dy)||1,ux=dx/l,uy=dy/l,nl=ce.ln/2,cwpx=rw*WF[ce.ln],lat=cwpx*.5*((Math.min(nl-1,Math.floor(c.lane*nl))+.5)/nl*.88+.06),o=k===3?(lat-cwpx*.25)*fd:lat+(rw<7?1:0);
-  g.save();if(k===2)g.globalAlpha=c===fol?.75:.28;g.translate(sx+uy*o,sy-ux*o);g.rotate(Math.atan2(uy,ux));
+ g.setTransform(d,0,0,d,0,0);const cl=carL(),tiny=cl<6&&!LO,batch=new Map,glow=[],cw=Math.max(2,cl*.42);
+ for(const c of cars){if(c.wait>0&&!LO)continue;const[x,y,dx,dy,k,fd]=carXY(c),[sx,sy]=w2s(x,y);if(sx<-20||sy<-20||sx>W+20||sy>H+20)continue;const[ce,cd]=c.path[c.i];if(LO&&k!==3){const s=cd>0?c.s:ce.len-c.s;if(under.get(ce)?.some(([a,h])=>Math.abs(s-a)<h))continue}const l=Math.hypot(dx,dy)||1,ux=dx/l,uy=dy/l,nl=ce.ln/2,cwpx=rw*WF[ce.ln],lt=(Math.min(nl-1,Math.floor(c.lane*nl))+.5)/nl*.88+.06,lf=c.lf=c.lf===undefined?lt:c.lf+(lt-c.lf)*.045,lat=cwpx*.5*lf,o=k===3?(lat-cwpx*.25)*fd:lat+(rw<7?1:0);
+  if(tiny&&c!==fol){if(k===2)continue;const h=cl*(c.truck?.75:.5),X=sx+uy*o,Y=sy-ux*o;let q=batch.get(c.col);if(!q)batch.set(c.col,q=[]);q.push(X-ux*h,Y-uy*h,X+ux*h,Y+uy*h);if(night)glow.push(X+ux*h,Y+uy*h,X+ux*h*3.4,Y+uy*h*3.4);continue}
+  g.save();if(k===2)g.globalAlpha=c===fol?.75:.28;else if(c.age<1)g.globalAlpha=c.age;g.translate(sx+uy*o,sy-ux*o);g.rotate(Math.atan2(uy,ux));
   const L=c.truck?cl*1.6:cl;
   if(night&&k!==2){g.fillStyle='rgba(255,240,180,.38)';g.beginPath();g.moveTo(L/2,-cw*.3);g.lineTo(L/2+cl*2,-cw*1.2);g.lineTo(L/2+cl*2,cw*1.2);g.lineTo(L/2,cw*.3);g.fill()}
   g.fillStyle=c===fol?'#ffb400':c.col;g.strokeStyle='#0008';g.lineWidth=.7;g.beginPath();g.roundRect?g.roundRect(-L/2,-cw/2,L,cw,cw*.3):g.rect(-L/2,-cw/2,L,cw);g.fill();if(cl>5)g.stroke();
   if(cl>7){g.fillStyle=c.truck?'#dfe5e2':'#1c2b33';c.truck?g.fillRect(-L*.45,-cw*.42,L*.62,cw*.84):g.fillRect(-L*.12,-cw*.36,L*.28,cw*.72)}
   if(night){g.fillStyle='#fff6cf';g.fillRect(L/2-1,-cw/2,1.5,cw);g.fillStyle='#ff4a30';g.fillRect(-L/2,-cw/2,1.5,cw)}g.restore()}
+ if(tiny){const run=(q,k,w)=>{g.beginPath();for(let i=0;i<q.length;i+=4){g.moveTo(q[i],q[i+1]);g.lineTo(q[i+2],q[i+3])}g.strokeStyle=k;g.lineWidth=w;g.stroke()};g.lineCap='butt';if(night)run(glow,'rgba(255,236,170,.5)',cw*.9);else for(const q of batch.values())run(q,'#0d262899',cw+1);for(const[k,q]of batch)run(q,k,cw);g.lineCap='round'}
  // 都市標識（重なる小さい都市は省略）
- const boxes=[];const sign=(t,x,y,b)=>{const f0=g.font;g.font=`600 ${fs}px ${SIGN}`;const w=g.measureText(t).width+14,h=fs+10,X=x-w/2;boxes.push([X,y,w,h]);g.fillStyle='#007a64';g.beginPath();g.roundRect?g.roundRect(X,y,w,h,4):g.rect(X,y,w,h);g.fill();g.strokeStyle='#fff';g.lineWidth=1.3;g.stroke();g.fillStyle='#fff';g.fillText(t,X+7,y+h/2+1);g.font=f0};const fs=z>2.5?15:13;g.font=`500 ${fs}px ${PLACE}`;g.textBaseline='middle';
- if(z>2.2)for(const j of Object.values(jn)){const[x,y]=w2s(j.x,j.y);if(x<-90||y<-400||x>W+90||y>H+400)continue;if(L&&j.ramps.length)sign(jname(j.id),x,y-j.R*z*.78-fs);else if(!j.city){g.beginPath();g.rect(x-4.5,y-4.5,9,9);g.fillStyle='#ffb400';g.fill();g.strokeStyle='#0d2628';g.lineWidth=1.5;g.stroke();if(z>4)sign(jname(j.id),x,y+9)}}
- if(z>3)for(const id in S.ic){if(jn[id])continue;const q=pos(id),[x,y]=w2s(q.x,q.y);if(x<-90||y<-90||x>W+90||y>H+90)continue;if(!L){g.beginPath();g.arc(x,y,4,0,7);g.fillStyle='#fff';g.fill();g.lineWidth=2;g.strokeStyle=p.road;g.stroke()}if(z>7)sign(S.ic[id].name+' IC',x,y+(L?Math.max(16,z*.12):8))}
- if(z>1.6)for(const id in S.sa){const q=pos(id),[x,y]=w2s(q.x,q.y);if(x<-90||y<-90||x>W+90||y>H+90)continue;if(!L){g.beginPath();g.roundRect?g.roundRect(x-8,y-8,16,16,4):g.rect(x-8,y-8,16,16);g.fillStyle='#1767b0';g.fill();g.lineWidth=1.5;g.strokeStyle='#fff';g.stroke();g.fillStyle='#fff';g.font='700 12px '+PLACE;g.fillText('P',x-4,y+1);boxes.push([x-9,y-9,18,18])}if(z>6)sign(S.sa[id].name+' '+S.sa[id].t,x,y+(L?Math.max(18,z*.24):11))}
+ const boxes=[];const sign=(t,x,y,b)=>{const f0=g.font;g.font=`600 ${fs}px ${SIGN}`;const w=g.measureText(t).width+14,h=fs+10,X=x-w/2;boxes.push([X,y,w,h]);g.fillStyle=sgn(b);g.beginPath();g.roundRect?g.roundRect(X,y,w,h,4):g.rect(X,y,w,h);g.fill();g.strokeStyle='#fff';g.lineWidth=1.3;g.stroke();g.fillStyle='#fff';g.fillText(t,X+7,y+h/2+1);g.font=f0};const fs=z>2.5?15:13;g.font=`500 ${fs}px ${PLACE}`;g.textBaseline='middle';
+ if(z>2.2)for(const j of Object.values(jn)){const[x,y]=w2s(j.x,j.y);if(x<-90||y<-400||x>W+90||y>H+400)continue;if(L&&j.ramps.length)sign(jname(j.id),x,y-j.R*z*.78-fs,isU(j.id));else if(!j.city){g.beginPath();g.rect(x-4.5,y-4.5,9,9);g.fillStyle='#ffb400';g.fill();g.strokeStyle='#0d2628';g.lineWidth=1.5;g.stroke();if(z>4)sign(jname(j.id),x,y+9,isU(j.id))}}
+ if(z>3)for(const id in S.ic){if(jn[id])continue;const q=pos(id),[x,y]=w2s(q.x,q.y);if(x<-90||y<-90||x>W+90||y>H+90)continue;if(!L){g.beginPath();g.arc(x,y,4,0,7);g.fillStyle='#fff';g.fill();g.lineWidth=2;g.strokeStyle=isU(id)?COL.u[night?1:0]:p.road;g.stroke()}if(z>7)sign(S.ic[id].name+(isU(id)?' 出入口':' IC'),x,y+(L?Math.max(16,z*.12):8),isU(id))}
+ if(z>1.6)for(const id in S.sa){const q=pos(id),[x,y]=w2s(q.x,q.y);if(x<-90||y<-90||x>W+90||y>H+90)continue;if(!L){g.beginPath();g.roundRect?g.roundRect(x-8,y-8,16,16,4):g.rect(x-8,y-8,16,16);g.fillStyle='#1767b0';g.fill();g.lineWidth=1.5;g.strokeStyle='#fff';g.stroke();g.fillStyle='#fff';g.font='700 12px '+PLACE;g.fillText('P',x-4,y+1);boxes.push([x-9,y-9,18,18])}if(z>6)sign(S.sa[id].name+' '+S.sa[id].t,x,y+(L?Math.max(18,z*.24):11),isU(id))}
  g.font=`500 ${fs}px ${PLACE}`;
  if(sel&&sel.p&&mode==='view'){g.beginPath();g.arc(...w2s(sel.p.x,sel.p.y),9,0,7);g.lineWidth=5;g.strokeStyle='#0d2628';g.stroke();g.lineWidth=3;g.strokeStyle='#ffb400';g.stroke()}
- const labs=[];for(const c of byPop){if(L&&jn['c'+c.i]?.ramps.length)continue;const[x,y0]=w2s(c.x,c.y),li=L&&icn[c.nid];if(x<-60||y0<-30||x>W+60||y0>H+30||!shown(c))continue;const on=conn.has(c.i);if(li){sign(c.n+' IC',x,y0+Math.max(16,z*.12));continue}const y=y0;
-  if(minor(c)&&!c.k){labs.push([c,x,y,on]);continue}if(c.k&&!li){mark(c,x,y,on)}else{g.beginPath();g.arc(x,y,z<.9&&c.lp<40?2.2:on?5:z<1.6&&c.lp<20?3:4,0,7);g.fillStyle=on?'#fff':night?'#8fabc0':'#566a7a';g.fill();g.lineWidth=z<.9&&c.lp<40?1:2;g.strokeStyle=on?p.road:p.land;g.stroke()}
+ const labs=[];for(const c of byPop){if(L&&jn['c'+c.i]?.ramps.length)continue;const[x,y0]=w2s(c.x,c.y),li=L&&icn[c.nid];if(x<-60||y0<-30||x>W+60||y0>H+30||!shown(c))continue;const on=conn.has(c.i);if(li){sign(c.n+(isU(c.nid)?' 出入口':' IC'),x,y0+Math.max(16,z*.12),isU(c.nid));continue}const y=y0;
+  if(minor(c)&&!c.k){labs.push([c,x,y,on]);continue}if(c.k&&!li){mark(c,x,y,on)}else{g.beginPath();g.arc(x,y,z<.9&&c.lp<40?2.2:on?5:z<1.6&&c.lp<20?3:4,0,7);g.fillStyle=on?'#fff':night?'#8fabc0':'#566a7a';g.fill();g.lineWidth=z<.9&&c.lp<40?1:2;g.strokeStyle=on?(isU(c.nid)?COL.u[night?1:0]:p.road):p.land;g.stroke()}
   if(c.lp>=20||z>1.6)boxes.push([x-4,y-4,8,8]);if(z>=.7||c.lp>=70)labs.push([c,x,y,on])}
  for(const[c,x,y,on]of labs){if(minor(c)&&!c.k){g.font=`500 ${fs}px ${PLACE}`;const w=g.measureText(c.n).width,h=fs+4;if(boxes.some(b=>x-w/2<b[0]+b[2]+3&&x+w/2+3>b[0]&&y-h/2<b[1]+b[3]+2&&y+h/2+2>b[1]))continue;boxes.push([x-w/2,y-h/2,w,h]);g.lineJoin='round';g.lineWidth=3.5;g.strokeStyle=night?'#0d1d22':'#ffffffe6';g.strokeText(c.n,x-w/2,y+1);g.fillStyle=night?'#cfe3e2':'#2b4a4d';g.fillText(c.n,x-w/2,y+1);continue}g.font=on?`600 ${fs}px ${SIGN}`:`500 ${fs}px ${PLACE}`;const w=g.measureText(c.n).width+12,h=fs+8;for(const[bx,by]of[[x+8,y-h-4],[x-w-8,y-h-4],[x+8,y+5],[x-w-8,y+5]]){if(boxes.some(b=>bx<b[0]+b[2]+2&&bx+w+2>b[0]&&by<b[1]+b[3]+2&&by+h+2>b[1]))continue;boxes.push([bx,by,w,h]);
-   g.fillStyle=on?'#007a64':night?'#10242ae0':'#ffffffe0';g.beginPath();g.roundRect?g.roundRect(bx,by,w,h,4):g.rect(bx,by,w,h);g.fill();if(on){g.strokeStyle='#fff';g.lineWidth=1.2;g.stroke()}
+   g.fillStyle=on?sgn(isU(c.nid)):night?'#10242ae0':'#ffffffe0';g.beginPath();g.roundRect?g.roundRect(bx,by,w,h,4):g.rect(bx,by,w,h);g.fill();if(on){g.strokeStyle='#fff';g.lineWidth=1.2;g.stroke()}
    g.fillStyle=on||night?'#fff':'#0d2628';g.fillText(c.n,bx+6,by+h/2+1);break}}
  if(!cer)shields(boxes,VE,rw,L);if(cer)cerDraw();
  if(stroke&&stroke.length>1){g.beginPath();stroke.forEach((q,i)=>{const s=w2s(...q);i?g.lineTo(...s):g.moveTo(...s)});g.strokeStyle='#ffb400';g.lineWidth=6;g.stroke();const q=w2s(...stroke[stroke.length-1]),s=snapAt(...q);if(!s.free){g.beginPath();g.arc(...w2s(s.x,s.y),14,0,7);g.lineWidth=3;g.stroke()}}
@@ -811,16 +888,16 @@ function draw(){
 const byPop=[...C].sort((a,b)=>b.lp-a.lp);
 let last=0,tick=0;
 function step(dt){
- if(target&&cars.length<target)for(let i=0;i<Math.min(6,target-cars.length);i++)spawn(false);
+ if(!cars.length&&routes.length)populate(true);else if(tick%6===0)populate(false);flow(dt);
  const k=dt*speed*11/Math.pow(Math.max(.5,z),.62);
- cars=cars.filter(c=>{if(c.wait>0){c.wait-=dt*speed;return true}const q=onRamp(c);if(q&&q[3]===4&&q[1]>=.5&&!c.rested){c.rested=true;c.wait=4+Math.random()*8;c.slot=Math.random()*32|0;return true}c.s+=k*c.sp*c.path[c.i][0].v*(q?Math.min(1,q[2]/q[0].len)*.8:1);while(c.s>=c.path[c.i][0].len){c.s-=c.path[c.i][0].len;if(++c.i>=c.path.length){if(c===fol)fol=null;return false}}return true});
- if(cars.length>target)cars.length=target;
+ cars=cars.filter(c=>{if(c.wait>0){c.wait-=dt*speed;return true}const q=onRamp(c);if(q&&q[3]===4&&q[1]>=.5&&!c.rested){c.rested=true;c.wait=4+Math.random()*8;c.slot=Math.random()*32|0;return true}if(c.age<1)c.age=Math.min(1,c.age+dt*2);c.s+=k*c.sp*(c.fac??1)*c.path[c.i][0].v*(q?Math.min(1,q[2]/q[0].len)*.8:1);while(c.s>=c.path[c.i][0].len){c.s-=c.path[c.i][0].len;if(++c.i>=c.path.length){if(c===fol)fol=null;return false}}return true});
  if(cer)cerStep(dt);
  if(fly){const q=Math.min(1,dt*3.2),k=Math.exp(Math.log(fly.z/z)*q);z*=k;cx+=(fly.x-cx)*q*1.15;cy+=(fly.y-cy)*q*1.15;if(Math.abs(Math.log(fly.z/z))<.01&&Math.hypot(fly.x-cx,fly.y-cy)*z<2)fly=null}
  if(follow){if(!fol||!cars.includes(fol)){fol=cars.length?cars.reduce((a,b)=>{const f=c=>c.path.slice(c.i).reduce((s,[e])=>s+e.len,0);return f(b)>f(a)?b:a}):null;tip()}if(fol){const[x,y]=carXY(fol),q=Math.min(1,dt*3);cx+=(x-cx)*q;cy+=(y+30/z-cy)*q}}
- if(++tick%20===0){const e=$('cars');if(e)e.textContent=cars.length.toLocaleString();if(biz&&tick%60===0)hud()}
+ if(++tick%20===0){const e=$('cars');if(e){let n=0;for(const q of edges)if(!q.wip)n+=realD(q)*q.len;e.textContent=Math.round(n).toLocaleString()}if(biz&&tick%60===0)hud()}
  if(biz&&!B.pause&&mode!=='draw'&&!stroke&&!cer&&!(sel&&sel.edit)){const o=Math.floor(B.t);B.t+=dt*B.sp/MONTH;if(Math.floor(B.t)>o)month()}}
-const loop=t=>{const dt=Math.min(.05,(t-last)/1000||0);last=t;if(W){step(dt);draw();bitsDraw(dt)}requestAnimationFrame(loop)};
+let ema=16,fr=0;
+const loop=t=>{if(last&&t-last<200){ema+=(t-last-ema)*.05;if(++fr%60===0)qual=ema>25?Math.max(.25,qual*.82):ema<19?Math.min(1,qual*1.06):qual}const dt=Math.min(.05,(t-last)/1000||0);last=t;if(W){step(dt);draw();bitsDraw(dt)}requestAnimationFrame(loop)};
 const ok=q=>q&&q.nodes&&Array.isArray(q.roads)&&q.roads.every(r=>Array.isArray(r.n)&&r.n.every(id=>/^c\d+$/.test(id)?C[+id.slice(1)]:q.nodes[id]));
 const boot=()=>{let m='free',q=null;try{m=localStorage.getItem('kosoku-mode')||'free';q=JSON.parse(localStorage.getItem('kosoku-osm-v1'))}catch{}
  if(m==='biz')setBiz(true);else{if(ok(q))S=q;else presets.p1();build();prefill();modeUI()}setNight(night);setMode('view');loadSign();startMap();requestAnimationFrame(loop)};
